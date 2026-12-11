@@ -1669,7 +1669,7 @@ footer.site .f-contact a,footer.site .f-contact button{max-width:100%}
 
 <div class="pub-box">
 <p class="f-sec">② 发布到网站（一键更新 hujian1.cv）</p>
-<p class="cp-sub">点「发布到网站」会把草稿内容（data.json）和新增 / 变更的图片（assets/）一次提交到仓库 2922042330/hujian1.cv；没改过的图片不会重复上传，删掉的图片会从仓库移除。提交后 GitHub Pages 自动部署，<strong>约 1 分钟</strong>后刷新 <a href="https://hujian1.cv/" target="_blank" rel="noopener">hujian1.cv</a> 即可看到更新。发布失败不会丢草稿，修好原因再点一次即可。</p>
+<p class="cp-sub">点「发布到网站」会把草稿内容（data.json）和新增 / 变更的图片（assets/）一次提交到仓库 2922042330/hujian1.cv；没改过的图片不会重复上传，删掉的图片会从仓库移除。图片多时上传会自动节流；遇到 GitHub 接口限流会显示等待倒计时并自动重试，不用手动重来。提交后 GitHub Pages 自动部署，<strong>约 1 分钟</strong>后刷新 <a href="https://hujian1.cv/" target="_blank" rel="noopener">hujian1.cv</a> 即可看到更新。发布失败不会丢草稿，已上传的图片下次发布会自动跳过，再点一次即可续传。</p>
 <div class="btn-row">
 <button class="big-btn" type="button" id="publishBtn">发布到网站 ↑</button>
 <button class="ghost-btn" type="button" id="pullBtn">从线上拉取现有内容</button>
@@ -3272,12 +3272,14 @@ showToast("已恢复默认内容");
 /* ================= 一键发布到 GitHub（独立控制台专用） =================
    令牌只存本机浏览器 localStorage，绝不写入 data.json / 导出文件 / 仓库。
    发布走 Git Data API：blobs → tree → commit → update ref，一次提交完成；
-   图片内容寻址命名 + blob SHA 比对，只上传新增/变更，删除的图片从 tree 移除。 */
+   图片内容寻址命名 + blob SHA 比对，只上传新增/变更，删除的图片从 tree 移除。
+   抗限流：上传低并发 + 节流；遇 403/429 限流读 Retry-After / x-ratelimit-reset
+   自动等待退避重试；已上传未提交的 blob 凭内容 SHA 记住，下次发布直接复用。 */
 /*__PUBLISH_CORE_START__*/
 function ghUserMessage(status, apiMsg){
 var m = String(apiMsg || "");
 if (status === 401) return "令牌无效或已被撤销（401）。请按上面的步骤重新生成 fine-grained 令牌后填入。";
-if (status === 403 && /rate limit/i.test(m)) return "GitHub 接口限流（403），请等几分钟再发布。草稿已保留。";
+if (status === 429 || (status === 403 && /rate limit|secondary|abuse/i.test(m))) return "GitHub 接口限流（" + status + "），多次自动等待重试后仍未恢复。请过几分钟再点发布：已上传的图片会被记住，下次自动跳过、只传剩下的。草稿已保留。";
 if (status === 403) return "令牌权限不足（403）：请确认令牌只选了该仓库且 Contents 为 Read and write。草稿已保留。";
 if (status === 404) return "找不到仓库或分支（404）：多半是令牌没有勾选仓库 2922042330/hujian1.cv，请重新生成令牌时在 Repository access 里只选这个仓库。草稿已保留。";
 if (status === 422 && /not a fast forward|update is not/i.test(m)) return "线上已有更新的提交（422），为避免覆盖已停止发布。请先「从线上拉取现有内容」对齐，再重新发布。草稿已保留。";
@@ -3335,7 +3337,64 @@ async function ghPublish(opts){
 var fetchFn = opts.fetchFn, token = opts.token, owner = opts.owner, repo = opts.repo;
 var files = opts.files || [], onProgress = opts.onProgress || function(){};
 var base = "https://api.github.com/repos/" + owner + "/" + repo;
+/* 抗限流参数（可注入以便测试）：GitHub 二级限流对并发写请求敏感，253 个文件
+   6 并发全速上传会在中途被 403 限流整单失败；改为低并发 + 全局节流，
+   遇限流自动等待退避重试。 */
+var sleepFn = opts.sleepFn || function(ms){ return new Promise(function(res){ setTimeout(res, ms); }); };
+var nowFn = opts.nowFn || function(){ return Date.now(); };
+var randomFn = opts.randomFn || Math.random;
+var maxRetries = opts.maxRetries != null ? opts.maxRetries : 10;
+var baseDelayMs = opts.baseDelayMs != null ? opts.baseDelayMs : 15000;
+var maxDelayMs = opts.maxDelayMs != null ? opts.maxDelayMs : 180000;
+var uploadIntervalMs = opts.uploadIntervalMs != null ? opts.uploadIntervalMs : 1000;
+var concurrency = opts.concurrency != null ? opts.concurrency : 2;
+var cooldownUntil = 0; /* 任一请求被限流后，全部请求一起等到这个时刻再继续 */
+var uploadGate = Promise.resolve(); /* 上传节流闸门：串行化每次上传的开始时刻 */
+var lastUploadStart = 0;
+var progressState = { done:0, total:0 };
+function headerOf(r, name){
+try { return r && r.headers && typeof r.headers.get === "function" ? r.headers.get(name) : null; } catch(e){ return null; }
+}
+function isRateLimited(status, r, msg){
+if (status === 429) return true;
+if (status !== 403) return false;
+if (headerOf(r, "retry-after")) return true;
+if (String(headerOf(r, "x-ratelimit-remaining")) === "0") return true;
+return /rate limit|secondary|abuse/i.test(String(msg || ""));
+}
+function retryWaitMs(r, attempt, baseMs){
+var ra = headerOf(r, "retry-after");
+if (ra) {
+var secs = Number(ra);
+if (isFinite(secs) && secs >= 0) return Math.min(maxDelayMs, Math.max(1000, secs * 1000));
+var when = Date.parse(ra);
+if (isFinite(when)) return Math.min(maxDelayMs, Math.max(1000, when - nowFn()));
+}
+if (String(headerOf(r, "x-ratelimit-remaining")) === "0") {
+var reset = Number(headerOf(r, "x-ratelimit-reset"));
+if (isFinite(reset) && reset > 0) return Math.min(maxDelayMs, Math.max(1000, reset * 1000 - nowFn() + 1000));
+}
+var backoff = Math.min(maxDelayMs, (baseMs || baseDelayMs) * Math.pow(2, attempt));
+return Math.round(backoff * (0.75 + randomFn() * 0.5)); /* 指数退避 ±25% 抖动 */
+}
+async function waitWithProgress(waitMs, attempt, reason){
+var tail = progressState.total ? "，已上传 " + progressState.done + " / " + progressState.total : "";
+onProgress({ phase:"wait", done:progressState.done, total:progressState.total, waitMs:waitMs, attempt:attempt + 1,
+message:reason + "，自动等待 " + Math.max(1, Math.round(waitMs / 1000)) + " 秒后重试（第 " + (attempt + 1) + " 次）" + tail + "…请勿关闭页面，草稿不会丢。" });
+var remain = waitMs;
+while (remain > 0) {
+var step = Math.min(remain, 1000);
+await sleepFn(step);
+remain -= step;
+if (remain > 0) onProgress({ phase:"wait-tick", done:progressState.done, total:progressState.total, waitMs:remain, attempt:attempt + 1,
+message:reason + "，等待中…还剩约 " + Math.ceil(remain / 1000) + " 秒后自动重试（第 " + (attempt + 1) + " 次）" + tail + "。" });
+}
+}
 async function req(method, path, body){
+var attempt = 0;
+while (true) {
+var cool = cooldownUntil - nowFn();
+if (cool > 0) await sleepFn(cool); /* 别的请求刚被限流，先一起等冷却结束 */
 var r;
 try {
 r = await fetchFn(base + path, {
@@ -3344,17 +3403,45 @@ headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github
 body: body ? JSON.stringify(body) : undefined
 });
 } catch (e) {
-var ne = new Error("网络连接失败，无法访问 GitHub。请检查网络后重试，草稿已保留。");
+if (attempt < Math.min(4, maxRetries)) {
+await waitWithProgress(retryWaitMs(null, attempt, 2000), attempt, "网络暂时失败");
+attempt++; continue;
+}
+var ne = new Error("网络连接失败，无法访问 GitHub。请检查网络后重试：已上传的图片会被记住，下次发布自动跳过。草稿已保留。");
 ne.code = "network"; throw ne;
 }
 var text = await r.text(), json = null;
 try { json = text ? JSON.parse(text) : null; } catch (e) {}
-if (!r.ok) {
-var err = new Error(ghUserMessage(r.status, json && json.message));
+if (r.ok) return json;
+var apiMsg = json && json.message;
+if (isRateLimited(r.status, r, apiMsg) && attempt < maxRetries) {
+var waitMs = retryWaitMs(r, attempt);
+cooldownUntil = Math.max(cooldownUntil, nowFn() + waitMs);
+await waitWithProgress(waitMs, attempt, "GitHub 接口限流");
+attempt++; continue;
+}
+if (r.status >= 500 && attempt < Math.min(4, maxRetries)) {
+await waitWithProgress(retryWaitMs(r, attempt, 3000), attempt, "GitHub 服务暂时出错（" + r.status + "）");
+attempt++; continue;
+}
+var err = new Error(ghUserMessage(r.status, apiMsg));
 err.status = r.status; throw err;
 }
-return json;
 }
+/* 已上传 blob 记忆：blob 上传成功但提交前失败（限流/断网）时，下次发布凭内容
+   SHA 直接复用、不重复上传；已进线上 tree 的文件由下面的 SHA 比对跳过。 */
+var CACHE_KEY = "hujian-admin-uploaded-blobs:" + owner + "/" + repo;
+var blobCache = opts.blobCache || null;
+if (!blobCache) {
+blobCache = {};
+try { blobCache = JSON.parse(localStorage.getItem(CACHE_KEY) || "{}") || {}; } catch(e){ blobCache = {}; }
+}
+var cacheCutoff = nowFn() - 7 * 24 * 3600 * 1000;
+Object.keys(blobCache).forEach(function(k){ if (!(blobCache[k] > cacheCutoff)) delete blobCache[k]; });
+function persistBlobCache(){
+if (!opts.blobCache) { try { localStorage.setItem(CACHE_KEY, JSON.stringify(blobCache)); } catch(e){} }
+}
+function rememberBlob(sha){ blobCache[sha] = nowFn(); persistBlobCache(); }
 onProgress({ phase:"check", message:"正在读取仓库状态…" });
 var repoInfo = await req("GET", "");
 var branch = repoInfo.default_branch || "main";
@@ -3404,35 +3491,71 @@ toUpload.push(f);
 }
 if (!toUpload.length && !deletions.length) {
 onProgress({ phase:"done", message:"内容与线上完全一致，无需发布。" });
-return { changed:false, branch:branch, uploaded:[], skipped:skipped, deleted:[], commitSha:headSha };
+return { changed:false, branch:branch, uploaded:[], reused:[], skipped:skipped, deleted:[], commitSha:headSha };
 }
-var uploaded = [], doneCount = 0;
-onProgress({ phase:"upload", done:0, total:toUpload.length, message:"正在上传 " + toUpload.length + " 个变更文件（跳过未变更 " + skipped + " 个）…" });
-var queue = toUpload.slice();
+/* 上次发布已上传成功但没提交成的文件，凭内容 SHA 复用，只传剩下的 */
+var uploaded = [], reused = [], needUpload = [], doneCount = 0;
+toUpload.forEach(function(f){
+if (f._sha && blobCache[f._sha]) { f._blobSha = f._sha; reused.push(f.path); }
+else needUpload.push(f);
+});
+progressState.total = needUpload.length; progressState.done = 0;
+onProgress({ phase:"upload", done:0, total:needUpload.length, message:"正在上传 " + needUpload.length + " 个变更文件（跳过未变更 " + skipped + " 个" + (reused.length ? "，复用上次已上传 " + reused.length + " 个" : "") + "）…" });
+async function throttleUploadStart(){
+var run = uploadGate.then(async function(){
+var wait = lastUploadStart + uploadIntervalMs - nowFn();
+if (wait > 0) await sleepFn(wait);
+lastUploadStart = nowFn();
+});
+uploadGate = run.catch(function(){});
+await run;
+}
+async function uploadItems(items){
+var queue = items.slice();
 async function worker(){
 while (queue.length) {
 var item = queue.shift();
+await throttleUploadStart(); /* 节流：限制上传开始速率，避免触发二级限流 */
 var blob = await req("POST", "/git/blobs", { content: ghBase64(item.bytes), encoding: "base64" });
 item._blobSha = blob.sha;
+if (item._sha) rememberBlob(item._sha);
 uploaded.push(item.path);
-doneCount++;
-onProgress({ phase:"upload", done:doneCount, total:toUpload.length, message:"已上传 " + doneCount + " / " + toUpload.length + "：" + item.path });
+doneCount++; progressState.done = doneCount;
+onProgress({ phase:"upload", done:doneCount, total:progressState.total, message:"已上传 " + doneCount + " / " + progressState.total + "：" + item.path });
 }
 }
 var workers = [];
-for (var wi = 0; wi < Math.min(6, queue.length); wi++) workers.push(worker());
+for (var wi = 0; wi < Math.min(concurrency, queue.length); wi++) workers.push(worker());
 await Promise.all(workers);
+}
+await uploadItems(needUpload);
 onProgress({ phase:"commit", message:"正在提交到仓库…" });
-var entries = toUpload.map(function(f){ return { path:f.path, mode:"100644", type:"blob", sha:f._blobSha }; })
+function makeEntries(){
+return toUpload.map(function(f){ return { path:f.path, mode:"100644", type:"blob", sha:f._blobSha }; })
 .concat(deletions.map(function(p){ return { path:p, mode:"100644", type:"blob", sha:null }; }));
-var newTree = await req("POST", "/git/trees", { base_tree: headCommit.tree.sha, tree: entries });
+}
+var newTree;
+try {
+newTree = await req("POST", "/git/trees", { base_tree: headCommit.tree.sha, tree: makeEntries() });
+} catch (e) {
+if (!reused.length) throw e;
+/* 复用的 blob 可能已被 GitHub 回收：清掉记忆、重新上传这些文件后再提交一次 */
+var redo = toUpload.filter(function(f){ return reused.indexOf(f.path) >= 0; });
+onProgress({ phase:"upload", done:doneCount, total:progressState.total + redo.length, message:"上次已上传的图片在仓库中已失效，正在重新上传 " + redo.length + " 个…" });
+redo.forEach(function(f){ delete blobCache[f._sha]; });
+persistBlobCache();
+progressState.total += redo.length;
+reused = [];
+await uploadItems(redo);
+newTree = await req("POST", "/git/trees", { base_tree: headCommit.tree.sha, tree: makeEntries() });
+}
 var commit = await req("POST", "/git/commits", {
 message: opts.message || "Update portfolio content via admin console",
 tree: newTree.sha, parents: [headSha]
 });
 await req("PATCH", "/git/refs/heads/" + branch.split("/").map(encodeURIComponent).join("/"), { sha: commit.sha, force: false });
 onProgress({ phase:"done", message:"发布成功，GitHub Pages 正在自动部署，约 1 分钟后生效。" });
-return { changed:true, branch:branch, uploaded:uploaded, skipped:skipped, deleted:deletions, commitSha:commit.sha };
+return { changed:true, branch:branch, uploaded:uploaded, reused:reused, skipped:skipped, deleted:deletions, commitSha:commit.sha };
 }
 /*__PUBLISH_CORE_END__*/
 
@@ -3606,7 +3729,7 @@ onProgress: function(p){
 if (fill && p.total) fill.style.width = Math.max(4, Math.round(p.done / p.total * 92)) + "%";
 if (p.phase === "commit" && fill) fill.style.width = "96%";
 setPubStatus(esc(p.message), false);
-pubLog(p.message);
+if (p.phase !== "wait-tick") pubLog(p.message); /* 等待倒计时只更新状态行，不刷日志 */
 }
 });
 }).then(function(res){
@@ -3615,7 +3738,7 @@ if (!res.changed) {
 setPubStatus("内容与线上完全一致，无需发布。网站：<a href=\"https://hujian1.cv/\" target=\"_blank\" rel=\"noopener\">hujian1.cv</a>", false);
 showToast("已是最新，无需发布");
 } else {
-setPubStatus("发布成功：上传 " + res.uploaded.length + " 个文件、跳过未变更 " + res.skipped + " 个、移除已删图片 " + res.deleted.length + " 个。GitHub Pages 正在自动部署，<strong>约 1 分钟</strong>后刷新 <a href=\"https://hujian1.cv/\" target=\"_blank\" rel=\"noopener\">hujian1.cv</a> 即可看到更新。（提交 <a href=\"https://github.com/" + GH_OWNER + "/" + GH_REPO + "/commit/" + res.commitSha + "\" target=\"_blank\" rel=\"noopener\">" + res.commitSha.slice(0, 7) + "</a>）", false);
+setPubStatus("发布成功：上传 " + res.uploaded.length + " 个文件" + (res.reused && res.reused.length ? "、复用上次已上传 " + res.reused.length + " 个" : "") + "、跳过未变更 " + res.skipped + " 个、移除已删图片 " + res.deleted.length + " 个。GitHub Pages 正在自动部署，<strong>约 1 分钟</strong>后刷新 <a href=\"https://hujian1.cv/\" target=\"_blank\" rel=\"noopener\">hujian1.cv</a> 即可看到更新。（提交 <a href=\"https://github.com/" + GH_OWNER + "/" + GH_REPO + "/commit/" + res.commitSha + "\" target=\"_blank\" rel=\"noopener\">" + res.commitSha.slice(0, 7) + "</a>）", false);
 showToast("发布成功，约 1 分钟后生效");
 }
 }).catch(function(e){
