@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="以空间为媒介，探索内容与体验之间的关系。精选展陈、展台、快闪与互动空间项目。" />
 <meta name="twitter:image" content="http://hujian1.cv/assets/culture.webp" />
 <link rel="icon" href="data:," />
-<title>编辑控制台 · 展览展示设计师作品集</title>
+<title>陈默｜控制台</title>
 <meta name="robots" content="noindex, nofollow" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2124,7 +2124,16 @@ toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2400);
 }
 
 /* ===== 把数据应用到页面静态区 ===== */
+/* 控制台页（admin.html）浏览器标签标题：{姓名}｜控制台，姓名取数据 profile.name，改名经 applyData 自动跟随；
+   公开站无 #console 元素，返回 false，各视图继续用原标题逻辑 */
+function syncConsoleTitle(){
+if (!document.getElementById("console")) return false;
+var nm = DATA.profile && DATA.profile.name ? String(DATA.profile.name).trim() : "";
+document.title = (nm || "陈默") + "｜控制台";
+return true;
+}
 function applyData(){
+syncConsoleTitle();
 document.querySelectorAll("[data-bind]").forEach(function(el){
 el.textContent = getPath(el.getAttribute("data-bind"));
 });
@@ -2322,7 +2331,7 @@ return null;
 }
 function renderProjectNotFound(param){
 curProjectId = "";
-document.title = "项目未找到｜展览展示设计师作品集";
+if (!syncConsoleTitle()) document.title = "项目未找到｜展览展示设计师作品集";
 detailEl.innerHTML = '<div class="detail-head"><a class="backlink" href="#/works"><span class="arr">←</span> All Works — 返回作品索引</a></div>' +
 '<div class="not-found"><h1>Project not found</h1><p>没有找到标识为「' + esc(param) + '」的项目。它可能已被改名、移动或删除；项目列表仍在作品索引中。</p><a class="tlink acc" href="#/works">查看全部作品 <span class="arr">→</span></a></div>';
 }
@@ -2332,7 +2341,7 @@ if (!found) { renderProjectNotFound(id); return; }
 var idx = found.index;
 curProjectId = found.project.id;
 var p = found.project;
-document.title = p.title + "｜展览展示设计师作品集";
+if (!syncConsoleTitle()) document.title = p.title + "｜展览展示设计师作品集";
 var next = DATA.projects[(idx + 1) % DATA.projects.length];
 var num = ("0" + (idx + 1)).slice(-2);
 var nextNum = ("0" + ((idx + 1) % DATA.projects.length + 1)).slice(-2);
@@ -2466,7 +2475,7 @@ document.body.classList.remove("menu-open");
 function showView(name){
 Object.keys(views).forEach(function(k){ views[k].classList.toggle("active", k === name); });
 var titles = { home:(DATA.profile.name || "展览展示设计师") + "｜展览展示设计师作品集", works:"全部作品｜展览展示设计师作品集", about:"关于｜展览展示设计师作品集", info:"合作流程与服务｜展览展示设计师作品集" };
-if (name !== "project") document.title = titles[name] || titles.home;
+if (!syncConsoleTitle() && name !== "project") document.title = titles[name] || titles.home;
 var routeHref = name === "home" ? "#/" : "#/" + name;
 document.querySelectorAll("header.site nav a").forEach(function(a){
 if (a.getAttribute("href") === routeHref && !a.hasAttribute("data-goto")) a.setAttribute("aria-current", "page");
