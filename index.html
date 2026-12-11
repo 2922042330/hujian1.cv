@@ -23,7 +23,7 @@ body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px
 --line:#777777; --hair:#3A3A3A; --hair-soft:#292929;
 --accent:#F2F2F2; --accent-ink:#0A0A0A;
 --field:#131313;
---dark:#060606; --dark-ink:#F2F2F2; --dark-mut:#9A9A9A; --dark-hair:#262626; --dark-line:#F2F2F2;
+--dark:#0A0A0A; --dark-ink:#F2F2F2; --dark-mut:#9A9A9A; --dark-hair:#262626; --dark-line:#F2F2F2;
 --disp:"Archivo","Noto Sans SC",sans-serif;
 --sans:"Archivo","Noto Sans SC",system-ui,sans-serif;
 --serif:"Cormorant Garamond","Songti SC","STSong",serif;
@@ -59,7 +59,7 @@ body::after{content:"";position:fixed;inset:0;z-index:400;pointer-events:none;op
 @keyframes viewIn{from{opacity:0}to{opacity:1}}
 
 /* ---------- 页眉 ---------- */
-header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid #2A2A2A}
 .nav{display:flex;align-items:center;gap:16px;min-height:60px}
 .brand{text-decoration:none;display:flex;align-items:baseline;gap:10px;font-weight:800;font-size:.92rem;letter-spacing:.01em;text-transform:uppercase;min-width:0}
 .brand .mono{font-size:.62rem;letter-spacing:.18em;color:var(--muted);font-weight:600}
@@ -363,6 +363,11 @@ html{scroll-behavior:auto}
 .d-figs .b{margin-top:0}
 .overview img{aspect-ratio:16/10}
 }
+/* 平板过渡 641–900：封面底部改为两栏，按钮整行落到下一行 */
+@media (min-width:641px) and (max-width:900px){
+.hero-foot{grid-template-columns:1.2fr .8fr}
+.hero-actions{grid-column:1/-1}
+}
 /* 联系区 ≤800 单列 */
 @media (max-width:800px){
 .contact{grid-template-columns:1fr}
@@ -382,7 +387,7 @@ section.dark-sec{padding-top:80px;padding-bottom:80px}
 .hero-actions{gap:10px}
 .hero-top .mid{display:none}
 .s1{grid-column:1/13}
-.s2{grid-column:7/13}
+.s2{grid-column:3/13;width:86%;justify-self:end}
 .s2 .thumb{aspect-ratio:1/1}
 .s3{grid-column:1/12}
 .teaser figure{width:72%}
@@ -689,10 +694,6 @@ form.brief textarea{min-height:120px}
 </div>
 </div>
 </footer>
-
-
-
-
 
 
 
