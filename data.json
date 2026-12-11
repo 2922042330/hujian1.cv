@@ -1,32 +1,764 @@
 {
-  "_savedAt": 1796989270832,
+  "_savedAt": 1796990135090,
   "assets": {
     "gallery": {
       "src": "assets/img-7744487829d4b7c691bb.webp"
     },
-    "culture": {
-      "src": "assets/img-55c01b579241d653fe01.webp"
+    "sim-000": {
+      "src": "assets/img-f34f4e2b3ff17f65c15d.webp"
     },
-    "sketch": {
-      "src": "assets/img-cd0c9dc86e02eba6646b.webp"
+    "sim-001": {
+      "src": "assets/img-60de261c471d87d35b5b.webp"
     },
-    "studio": {
-      "src": "assets/img-6ca340a3180b60aa6fcb.webp"
+    "sim-002": {
+      "src": "assets/img-0cc14b94b185aa510e3f.webp"
     },
-    "booth": {
-      "src": "assets/img-40d325fc368b9f9c1063.webp"
+    "sim-003": {
+      "src": "assets/img-77f5a0f30c421e48ffdd.webp"
     },
-    "popup": {
-      "src": "assets/img-2a89da201f849e63b670.webp"
+    "sim-004": {
+      "src": "assets/img-b62f055c56efdf04cda7.webp"
     },
-    "interactive": {
-      "src": "assets/img-3bd2185d3e874ea7f72e.webp"
+    "sim-005": {
+      "src": "assets/img-1e272561574d8f5cced3.webp"
     },
-    "galleryLong": {
-      "src": "assets/img-29b02f8e4a2b3e5ecdad.webp"
+    "sim-006": {
+      "src": "assets/img-200571083f6cfe4b43ee.webp"
     },
-    "led": {
-      "src": "assets/img-7566743702eaa0c8ef29.webp"
+    "sim-007": {
+      "src": "assets/img-d5cdeea75edd8520b1f2.webp"
+    },
+    "sim-008": {
+      "src": "assets/img-7ea73bc3e4113eb7efbc.webp"
+    },
+    "sim-009": {
+      "src": "assets/img-36ad8f82ac6467c4eef3.webp"
+    },
+    "sim-010": {
+      "src": "assets/img-c4244ed32a9018d65f02.webp"
+    },
+    "sim-011": {
+      "src": "assets/img-0451c8118b2f6a04ad3b.webp"
+    },
+    "sim-012": {
+      "src": "assets/img-9d6b47d9e7a1b8888f5f.webp"
+    },
+    "sim-013": {
+      "src": "assets/img-74be943d947dd96a334a.webp"
+    },
+    "sim-014": {
+      "src": "assets/img-5d46f6355f9c724cdf07.webp"
+    },
+    "sim-015": {
+      "src": "assets/img-db6b76a23b813f7d5e15.webp"
+    },
+    "sim-016": {
+      "src": "assets/img-09181896166a160e4cd9.webp"
+    },
+    "sim-017": {
+      "src": "assets/img-e6ea49e9c42f7d31cc0c.webp"
+    },
+    "sim-018": {
+      "src": "assets/img-a7cdbf311cf35a8d512c.webp"
+    },
+    "sim-019": {
+      "src": "assets/img-c57651a79ee2df74ad16.webp"
+    },
+    "sim-020": {
+      "src": "assets/img-d6cdb20e94665d571b9b.webp"
+    },
+    "sim-021": {
+      "src": "assets/img-f06eed4256938d4d8b5c.webp"
+    },
+    "sim-022": {
+      "src": "assets/img-f6f9fb48a519f8aa8900.webp"
+    },
+    "sim-023": {
+      "src": "assets/img-2a3ef8c67ec28f28c20a.webp"
+    },
+    "sim-024": {
+      "src": "assets/img-ac3ed1f1a11b67937492.webp"
+    },
+    "sim-025": {
+      "src": "assets/img-251ac1f4878554c6712c.webp"
+    },
+    "sim-026": {
+      "src": "assets/img-5838bb13b60c27da5de8.webp"
+    },
+    "sim-027": {
+      "src": "assets/img-864a1eeb2eae8303baf3.webp"
+    },
+    "sim-028": {
+      "src": "assets/img-545b5e02b47c32274630.webp"
+    },
+    "sim-029": {
+      "src": "assets/img-2b907bbf7743e4f56938.webp"
+    },
+    "sim-030": {
+      "src": "assets/img-40ae33cacd6e5209dda9.webp"
+    },
+    "sim-031": {
+      "src": "assets/img-c08acd4e9f3dacfc6303.webp"
+    },
+    "sim-032": {
+      "src": "assets/img-faeba0e7b7c7bb8d3e8d.webp"
+    },
+    "sim-033": {
+      "src": "assets/img-8ec8f8c9fd2b5c526a4c.webp"
+    },
+    "sim-034": {
+      "src": "assets/img-be9bb5cf4001aec97c4d.webp"
+    },
+    "sim-035": {
+      "src": "assets/img-747b5517a5990445869a.webp"
+    },
+    "sim-036": {
+      "src": "assets/img-b50997047feab5818e5b.webp"
+    },
+    "sim-037": {
+      "src": "assets/img-971204065ff8bfb883b1.webp"
+    },
+    "sim-038": {
+      "src": "assets/img-e461c02135803dc07d32.webp"
+    },
+    "sim-039": {
+      "src": "assets/img-231a47c7797eedf84428.webp"
+    },
+    "sim-040": {
+      "src": "assets/img-ddca14a4c9cfa1f5d9cf.webp"
+    },
+    "sim-041": {
+      "src": "assets/img-2d75a035484adb91fdcb.webp"
+    },
+    "sim-042": {
+      "src": "assets/img-b7957c11fae97d245604.webp"
+    },
+    "sim-043": {
+      "src": "assets/img-bea2546174709b91dd53.webp"
+    },
+    "sim-044": {
+      "src": "assets/img-cbdbac1df45738b4959d.webp"
+    },
+    "sim-045": {
+      "src": "assets/img-1bf268f1ca4776a3d273.webp"
+    },
+    "sim-046": {
+      "src": "assets/img-2c5f39ceee3d2513ac51.webp"
+    },
+    "sim-047": {
+      "src": "assets/img-d828d9e5b2dc03cc09c6.webp"
+    },
+    "sim-048": {
+      "src": "assets/img-5bcb908e5ce570c82e26.webp"
+    },
+    "sim-049": {
+      "src": "assets/img-9287fa0ba50185d6aeee.webp"
+    },
+    "sim-050": {
+      "src": "assets/img-86af7f1c94c75b215665.webp"
+    },
+    "sim-051": {
+      "src": "assets/img-7416f10b640cc60229da.webp"
+    },
+    "sim-052": {
+      "src": "assets/img-a91ce5c85018859e3649.webp"
+    },
+    "sim-053": {
+      "src": "assets/img-b1f6287fcee2b7d80914.webp"
+    },
+    "sim-054": {
+      "src": "assets/img-4af57a96fc4eac88a428.webp"
+    },
+    "sim-055": {
+      "src": "assets/img-9bc3214c20500c978551.webp"
+    },
+    "sim-056": {
+      "src": "assets/img-c8e13dd0763a5b4c2203.webp"
+    },
+    "sim-057": {
+      "src": "assets/img-6a32f7cd58eedb67c6bf.webp"
+    },
+    "sim-058": {
+      "src": "assets/img-6a5850f340a4b3fd8009.webp"
+    },
+    "sim-059": {
+      "src": "assets/img-361d2abadb853181c9d5.webp"
+    },
+    "sim-060": {
+      "src": "assets/img-c0f426d96c0c4a3722c8.webp"
+    },
+    "sim-061": {
+      "src": "assets/img-55e7bbcb624e99193257.webp"
+    },
+    "sim-062": {
+      "src": "assets/img-671210b6e7ef03111687.webp"
+    },
+    "sim-063": {
+      "src": "assets/img-f5c3c9718ca6e7939fff.webp"
+    },
+    "sim-064": {
+      "src": "assets/img-41b7c382ea4d80ffd161.webp"
+    },
+    "sim-065": {
+      "src": "assets/img-7a4e75e3dd802fd557af.webp"
+    },
+    "sim-066": {
+      "src": "assets/img-fabd722ff8fb9ff6dd3e.webp"
+    },
+    "sim-067": {
+      "src": "assets/img-d1b7f8256ec74a138928.webp"
+    },
+    "sim-068": {
+      "src": "assets/img-2765d0728ae237d355af.webp"
+    },
+    "sim-069": {
+      "src": "assets/img-4a603186080b480e8bed.webp"
+    },
+    "sim-070": {
+      "src": "assets/img-ffc2f679cb80bf7d758a.webp"
+    },
+    "sim-071": {
+      "src": "assets/img-a8f9b1e38b960279b55a.webp"
+    },
+    "sim-072": {
+      "src": "assets/img-e2637385abd934a24a12.webp"
+    },
+    "sim-073": {
+      "src": "assets/img-c76864899a764119b2a2.webp"
+    },
+    "sim-074": {
+      "src": "assets/img-ec2012714974cf88b363.webp"
+    },
+    "sim-075": {
+      "src": "assets/img-b8255b88380f4b17de35.webp"
+    },
+    "sim-076": {
+      "src": "assets/img-f0f7b284f5b7f9d41a02.webp"
+    },
+    "sim-077": {
+      "src": "assets/img-e66abaa75104bdf66dc6.webp"
+    },
+    "sim-078": {
+      "src": "assets/img-95b61f66f1ea09270aae.webp"
+    },
+    "sim-079": {
+      "src": "assets/img-dfedcdca2162efdd05d9.webp"
+    },
+    "sim-080": {
+      "src": "assets/img-e44a97fa913114aa1c93.webp"
+    },
+    "sim-081": {
+      "src": "assets/img-0cc4887d78ce5f8281e8.webp"
+    },
+    "sim-082": {
+      "src": "assets/img-897d637e02a4feb15ea8.webp"
+    },
+    "sim-083": {
+      "src": "assets/img-6b3fa7b547767a2956ae.webp"
+    },
+    "sim-084": {
+      "src": "assets/img-604216b929eaaa2d3733.webp"
+    },
+    "sim-085": {
+      "src": "assets/img-0e1d695d6703154bb242.webp"
+    },
+    "sim-086": {
+      "src": "assets/img-d48f7519591a331c230e.webp"
+    },
+    "sim-087": {
+      "src": "assets/img-0ca0e75c3e1cd7d5629c.webp"
+    },
+    "sim-088": {
+      "src": "assets/img-052a4a2fda8ae87b38ad.webp"
+    },
+    "sim-089": {
+      "src": "assets/img-4d73ce20290396ea3c0d.webp"
+    },
+    "sim-090": {
+      "src": "assets/img-7a803153a5772ea0e555.webp"
+    },
+    "sim-091": {
+      "src": "assets/img-abf4a93abb1f3ba3055f.webp"
+    },
+    "sim-092": {
+      "src": "assets/img-c9d7f2b8359e07a77955.webp"
+    },
+    "sim-093": {
+      "src": "assets/img-27650476480ab2097de4.webp"
+    },
+    "sim-094": {
+      "src": "assets/img-c81169d07e938318b651.webp"
+    },
+    "sim-095": {
+      "src": "assets/img-689fb9db8514c2a8b527.webp"
+    },
+    "sim-096": {
+      "src": "assets/img-f03e205fbb32968748fb.webp"
+    },
+    "sim-097": {
+      "src": "assets/img-1424c2d56fc825771141.webp"
+    },
+    "sim-098": {
+      "src": "assets/img-c8c0cc4eb87438f38e83.webp"
+    },
+    "sim-099": {
+      "src": "assets/img-b8e49c8b8c8673229169.webp"
+    },
+    "sim-100": {
+      "src": "assets/img-3e0b63fd6c049c1e2e83.webp"
+    },
+    "sim-101": {
+      "src": "assets/img-e90ddb2d2b9233825784.webp"
+    },
+    "sim-102": {
+      "src": "assets/img-7ca84c6afb53172ae2f2.webp"
+    },
+    "sim-103": {
+      "src": "assets/img-9fbfd285ce57c95ac77a.webp"
+    },
+    "sim-104": {
+      "src": "assets/img-6ec74094e4e03c06c8f9.webp"
+    },
+    "sim-105": {
+      "src": "assets/img-a10da2ccb252f0996214.webp"
+    },
+    "sim-106": {
+      "src": "assets/img-4cdeced4c104f208881e.webp"
+    },
+    "sim-107": {
+      "src": "assets/img-9843e19f4107ec472122.webp"
+    },
+    "sim-108": {
+      "src": "assets/img-7c560c65f6789eaa8db4.webp"
+    },
+    "sim-109": {
+      "src": "assets/img-b437f65a83ff24e248e3.webp"
+    },
+    "sim-110": {
+      "src": "assets/img-e049e45a476cd7c2c9ad.webp"
+    },
+    "sim-111": {
+      "src": "assets/img-adf5a15e2f86b48564bc.webp"
+    },
+    "sim-112": {
+      "src": "assets/img-4f1f9b3a418e5eb23b4b.webp"
+    },
+    "sim-113": {
+      "src": "assets/img-0a51c1cf8761acf6e24a.webp"
+    },
+    "sim-114": {
+      "src": "assets/img-0f71c97ef8d4ea87e60d.webp"
+    },
+    "sim-115": {
+      "src": "assets/img-2a5a9c9fc4a0d096ffa2.webp"
+    },
+    "sim-116": {
+      "src": "assets/img-3527be5a30be6601adb6.webp"
+    },
+    "sim-117": {
+      "src": "assets/img-219d5a50464813561a6d.webp"
+    },
+    "sim-118": {
+      "src": "assets/img-18cb114af244a1ca3a4b.webp"
+    },
+    "sim-119": {
+      "src": "assets/img-c70e6785e76ef0f73a7d.webp"
+    },
+    "sim-120": {
+      "src": "assets/img-6483c0d152e4d9636876.webp"
+    },
+    "sim-121": {
+      "src": "assets/img-c7e866105c5c851ede4c.webp"
+    },
+    "sim-122": {
+      "src": "assets/img-840250ddd6a7533133ee.webp"
+    },
+    "sim-123": {
+      "src": "assets/img-150e9ff846c232e0a5f0.webp"
+    },
+    "sim-124": {
+      "src": "assets/img-aa40284e3b67aa0d59cc.webp"
+    },
+    "sim-125": {
+      "src": "assets/img-2884dfcc16683ef7ffe0.webp"
+    },
+    "sim-126": {
+      "src": "assets/img-d95dcd68c22e0ecc987f.webp"
+    },
+    "sim-127": {
+      "src": "assets/img-008e62b3f8a95a90c6dd.webp"
+    },
+    "sim-128": {
+      "src": "assets/img-b77339433710e95c2c9c.webp"
+    },
+    "sim-129": {
+      "src": "assets/img-e16f3ac504c12124e46e.webp"
+    },
+    "sim-130": {
+      "src": "assets/img-2e6f1c580dbe05b29368.webp"
+    },
+    "sim-131": {
+      "src": "assets/img-83e362bf810eb87666aa.webp"
+    },
+    "sim-132": {
+      "src": "assets/img-51870e9859041215094c.webp"
+    },
+    "sim-133": {
+      "src": "assets/img-d9389df2f56eac5a3a9b.webp"
+    },
+    "sim-134": {
+      "src": "assets/img-7f405612d0e81228fe34.webp"
+    },
+    "sim-135": {
+      "src": "assets/img-c64c36d40f52ce72e87b.webp"
+    },
+    "sim-136": {
+      "src": "assets/img-a368a709c5e4dbcb6b86.webp"
+    },
+    "sim-137": {
+      "src": "assets/img-d35a052b1a9725225595.webp"
+    },
+    "sim-138": {
+      "src": "assets/img-880601b781ae0b1d239b.webp"
+    },
+    "sim-139": {
+      "src": "assets/img-2b3ff16b84971ecb447c.webp"
+    },
+    "sim-140": {
+      "src": "assets/img-86c79d70ce76dbe19322.webp"
+    },
+    "sim-141": {
+      "src": "assets/img-f51cb6b15b41b9dcd32f.webp"
+    },
+    "sim-142": {
+      "src": "assets/img-a048dae40be76365373f.webp"
+    },
+    "sim-143": {
+      "src": "assets/img-b754a728af91ba91eff5.webp"
+    },
+    "sim-144": {
+      "src": "assets/img-67fe220900d6df26c8e3.webp"
+    },
+    "sim-145": {
+      "src": "assets/img-007f9a34fed2bee2893f.webp"
+    },
+    "sim-146": {
+      "src": "assets/img-5175a337d6b75a44211a.webp"
+    },
+    "sim-147": {
+      "src": "assets/img-a71a71575fd730d722d0.webp"
+    },
+    "sim-148": {
+      "src": "assets/img-b0b29deefb1935861a12.webp"
+    },
+    "sim-149": {
+      "src": "assets/img-4dd5d9ee60a979621b8f.webp"
+    },
+    "sim-150": {
+      "src": "assets/img-9fdc061495782856a2eb.webp"
+    },
+    "sim-151": {
+      "src": "assets/img-a7e3b1c23b9ea3b3ee2c.webp"
+    },
+    "sim-152": {
+      "src": "assets/img-5a7e047fb42aee81d228.webp"
+    },
+    "sim-153": {
+      "src": "assets/img-108fe34bf1d4f75a5a47.webp"
+    },
+    "sim-154": {
+      "src": "assets/img-6ab30a8e880e529eecd4.webp"
+    },
+    "sim-155": {
+      "src": "assets/img-ea1cba6980f844c4a4f9.webp"
+    },
+    "sim-156": {
+      "src": "assets/img-370a6f86349984492e6f.webp"
+    },
+    "sim-157": {
+      "src": "assets/img-db6347faf52232366136.webp"
+    },
+    "sim-158": {
+      "src": "assets/img-e10c8fec8070f98fee00.webp"
+    },
+    "sim-159": {
+      "src": "assets/img-89617a95496b3559224c.webp"
+    },
+    "sim-160": {
+      "src": "assets/img-6cefbd236b20624942c6.webp"
+    },
+    "sim-161": {
+      "src": "assets/img-2f24f24d176f12d7690c.webp"
+    },
+    "sim-162": {
+      "src": "assets/img-9a0a3b7a6b4808fc0ee2.webp"
+    },
+    "sim-163": {
+      "src": "assets/img-c3978b465647a8800990.webp"
+    },
+    "sim-164": {
+      "src": "assets/img-8707d7fbb6b572a9f9a2.webp"
+    },
+    "sim-165": {
+      "src": "assets/img-f04be2ce84513241c430.webp"
+    },
+    "sim-166": {
+      "src": "assets/img-923b7dabc39cdc006e94.webp"
+    },
+    "sim-167": {
+      "src": "assets/img-c17e755feccbbf0d24f8.webp"
+    },
+    "sim-168": {
+      "src": "assets/img-5cc0b31a08a49a171044.webp"
+    },
+    "sim-169": {
+      "src": "assets/img-82b70563b02b9bc5412d.webp"
+    },
+    "sim-170": {
+      "src": "assets/img-9f4275773d4b3c4aa382.webp"
+    },
+    "sim-171": {
+      "src": "assets/img-674f678f1d74c63cf69b.webp"
+    },
+    "sim-172": {
+      "src": "assets/img-6c1654a6f703e2565e66.webp"
+    },
+    "sim-173": {
+      "src": "assets/img-c37e912ddc2acdbd1085.webp"
+    },
+    "sim-174": {
+      "src": "assets/img-f16bc2672a63c06e0c46.webp"
+    },
+    "sim-175": {
+      "src": "assets/img-4e4ea71280f313fabeb3.webp"
+    },
+    "sim-176": {
+      "src": "assets/img-6ba7964da6e1d2c6efe7.webp"
+    },
+    "sim-177": {
+      "src": "assets/img-309dcbf60e0ec7ed300e.webp"
+    },
+    "sim-178": {
+      "src": "assets/img-0677abbd4eaadc32f4f3.webp"
+    },
+    "sim-179": {
+      "src": "assets/img-341ffde1bc317f5b18ea.webp"
+    },
+    "sim-180": {
+      "src": "assets/img-f37c4bf540ee71e20d15.webp"
+    },
+    "sim-181": {
+      "src": "assets/img-22281778adf133356919.webp"
+    },
+    "sim-182": {
+      "src": "assets/img-7be88b1231dd78ae1f00.webp"
+    },
+    "sim-183": {
+      "src": "assets/img-214ae653d8e8984a59f6.webp"
+    },
+    "sim-184": {
+      "src": "assets/img-e19bc42cd0b55f7158e3.webp"
+    },
+    "sim-185": {
+      "src": "assets/img-64cd97d7686595efe57a.webp"
+    },
+    "sim-186": {
+      "src": "assets/img-2da18d219afb14606173.webp"
+    },
+    "sim-187": {
+      "src": "assets/img-a88fcbb699bb46e5b48b.webp"
+    },
+    "sim-188": {
+      "src": "assets/img-19b30c29624e229f7df8.webp"
+    },
+    "sim-189": {
+      "src": "assets/img-c7155c71752ced1e71f9.webp"
+    },
+    "sim-190": {
+      "src": "assets/img-53585ed0b5d62605adcc.webp"
+    },
+    "sim-191": {
+      "src": "assets/img-e196b76da30793adb986.webp"
+    },
+    "sim-192": {
+      "src": "assets/img-77f906e3c0756a8e4da8.webp"
+    },
+    "sim-193": {
+      "src": "assets/img-55f1d6b13bdbe7823f9a.webp"
+    },
+    "sim-194": {
+      "src": "assets/img-fa86cf9e0f336b0ed4f3.webp"
+    },
+    "sim-195": {
+      "src": "assets/img-c6818a29b9ed0ab42878.webp"
+    },
+    "sim-196": {
+      "src": "assets/img-195267e7762bf031b693.webp"
+    },
+    "sim-197": {
+      "src": "assets/img-f3918fef85d06dddc17f.webp"
+    },
+    "sim-198": {
+      "src": "assets/img-f743236387202d97668a.webp"
+    },
+    "sim-199": {
+      "src": "assets/img-0a6bbd52b245217c8356.webp"
+    },
+    "sim-200": {
+      "src": "assets/img-498f48b7ad056c25edad.webp"
+    },
+    "sim-201": {
+      "src": "assets/img-6fb1fcf02563a47eef8c.webp"
+    },
+    "sim-202": {
+      "src": "assets/img-688c3349d77a0e90bcbf.webp"
+    },
+    "sim-203": {
+      "src": "assets/img-a41df375b30354276d77.webp"
+    },
+    "sim-204": {
+      "src": "assets/img-d72e4793dc77bdea7c38.webp"
+    },
+    "sim-205": {
+      "src": "assets/img-e55a4d3758a7fb18e654.webp"
+    },
+    "sim-206": {
+      "src": "assets/img-4b26153cc6a904479ba1.webp"
+    },
+    "sim-207": {
+      "src": "assets/img-e1db2540ce0d456ac915.webp"
+    },
+    "sim-208": {
+      "src": "assets/img-a3a1b2e96df5b02bea3c.webp"
+    },
+    "sim-209": {
+      "src": "assets/img-e31be46b463680de5287.webp"
+    },
+    "sim-210": {
+      "src": "assets/img-4fa7381547485005c8d6.webp"
+    },
+    "sim-211": {
+      "src": "assets/img-d0eae71d358816a999c5.webp"
+    },
+    "sim-212": {
+      "src": "assets/img-a8a596731398b7d4d2dd.webp"
+    },
+    "sim-213": {
+      "src": "assets/img-5a4820f3d124af3c7853.webp"
+    },
+    "sim-214": {
+      "src": "assets/img-95428ad927c168ee2702.webp"
+    },
+    "sim-215": {
+      "src": "assets/img-705b810b48cfdad7c6bc.webp"
+    },
+    "sim-216": {
+      "src": "assets/img-da34e7230ed02ec4bfcd.webp"
+    },
+    "sim-217": {
+      "src": "assets/img-507e8385411e4fb3c375.webp"
+    },
+    "sim-218": {
+      "src": "assets/img-395d1a87954bfd7fadb1.webp"
+    },
+    "sim-219": {
+      "src": "assets/img-896eae62b63e0450bcc9.webp"
+    },
+    "sim-220": {
+      "src": "assets/img-26d4cbdeb1b0c29a93da.webp"
+    },
+    "sim-221": {
+      "src": "assets/img-9ce00d6e3fa874e068d8.webp"
+    },
+    "sim-222": {
+      "src": "assets/img-eae50d984cf681cef8ff.webp"
+    },
+    "sim-223": {
+      "src": "assets/img-15e19ae0112ebae3af8e.webp"
+    },
+    "sim-224": {
+      "src": "assets/img-159de2bcc13ef5f1829d.webp"
+    },
+    "sim-225": {
+      "src": "assets/img-edd0764744d09c5e0816.webp"
+    },
+    "sim-226": {
+      "src": "assets/img-ebcf70f911a011e182e5.webp"
+    },
+    "sim-227": {
+      "src": "assets/img-f8898264135a2fac8f25.webp"
+    },
+    "sim-228": {
+      "src": "assets/img-00fa10043baf9602b595.webp"
+    },
+    "sim-229": {
+      "src": "assets/img-2f412d2d08dce007ab40.webp"
+    },
+    "sim-230": {
+      "src": "assets/img-1ca9adf8a0baaae847b8.webp"
+    },
+    "sim-231": {
+      "src": "assets/img-9fbdec0566d752ad831d.webp"
+    },
+    "sim-232": {
+      "src": "assets/img-dfe48d866f74da7316fe.webp"
+    },
+    "sim-233": {
+      "src": "assets/img-47caf937f5c3cc4bd830.webp"
+    },
+    "sim-234": {
+      "src": "assets/img-5389df83759273c7a39e.webp"
+    },
+    "sim-235": {
+      "src": "assets/img-12d0d4fb097163e2f8b0.webp"
+    },
+    "sim-236": {
+      "src": "assets/img-ec8fbad19407c161abea.webp"
+    },
+    "sim-237": {
+      "src": "assets/img-666cca055c909b208bfb.webp"
+    },
+    "sim-238": {
+      "src": "assets/img-8ea9d8f4bcccc2b95137.webp"
+    },
+    "sim-239": {
+      "src": "assets/img-2b13ab27f2dab057274c.webp"
+    },
+    "sim-240": {
+      "src": "assets/img-149e2ce60abf6f566c64.webp"
+    },
+    "sim-241": {
+      "src": "assets/img-8fe759d70f0a627841f2.webp"
+    },
+    "sim-242": {
+      "src": "assets/img-0c25dd51cb0d82a8ad3a.webp"
+    },
+    "sim-243": {
+      "src": "assets/img-8a90f547f73ea175c0b5.webp"
+    },
+    "sim-244": {
+      "src": "assets/img-69d790b1332f6b20e25e.webp"
+    },
+    "sim-245": {
+      "src": "assets/img-15543a4bbb328839905f.webp"
+    },
+    "sim-246": {
+      "src": "assets/img-a0cd12c37dbe47094736.webp"
+    },
+    "sim-247": {
+      "src": "assets/img-cdab1aa63e581318145c.webp"
+    },
+    "sim-248": {
+      "src": "assets/img-4889a73b176f034232bf.webp"
+    },
+    "sim-249": {
+      "src": "assets/img-d23e26a3d58547ac76fa.webp"
+    },
+    "sim-250": {
+      "src": "assets/img-5a773fca1f693686f10e.webp"
+    },
+    "sim-251": {
+      "src": "assets/img-2260b56d2c90b041958f.webp"
     }
   },
   "profile": {
@@ -165,8 +897,8 @@
   ],
   "projects": [
     {
-      "id": "city-memory",
-      "title": "城市记忆 · 历史文化常设展",
+      "id": "sim-project-01",
+      "title": "模拟项目01 · 历史文化常设展",
       "cat": "museum",
       "year": "2024",
       "area": "2 800 ㎡",
@@ -181,30 +913,138 @@
       "planning": "单向环形动线串联六个章节，章节之间设置缓冲带与休息点，重点展品前预留驻足与讲解空间，出口处回收至序厅形成闭环。",
       "presentation": "深灰基底配暖色重点照明，图文版面采用统一网格系统，悬挂织物柔化声场并暗示水面意象，营造沉静而流动的氛围。",
       "contribution": "负责概念与平面主创、重点展项深化，并驻场跟进图文制作与灯光调试，直至开馆交付。",
-      "img": "asset:culture",
+      "img": "asset:sim-000",
       "alt": "弧形图文墙与悬挂织物构成的文化展厅",
       "coverCap": "项目概览主图",
       "imgPos": "50% 50%",
       "featured": true,
       "extraImgs": [
         {
-          "src": "asset:sketch",
-          "alt": "设计师手绘草图与建筑模型并置的工作台",
-          "cap": "过程 — 草图 / 模型",
+          "src": "asset:sim-001",
+          "alt": "模拟项目1 详情图1",
+          "cap": "现场 01",
           "pos": "50% 50%"
         },
         {
-          "src": "asset:studio",
-          "alt": "设计工作台上摊开的图纸与模型",
-          "cap": "过程 — 现场 / 工作照",
+          "src": "asset:sim-002",
+          "alt": "模拟项目1 详情图2",
+          "cap": "现场 02",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-003",
+          "alt": "模拟项目1 详情图3",
+          "cap": "现场 03",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-004",
+          "alt": "模拟项目1 详情图4",
+          "cap": "现场 04",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-005",
+          "alt": "模拟项目1 详情图5",
+          "cap": "现场 05",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-006",
+          "alt": "模拟项目1 详情图6",
+          "cap": "现场 06",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-007",
+          "alt": "模拟项目1 详情图7",
+          "cap": "现场 07",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-008",
+          "alt": "模拟项目1 详情图8",
+          "cap": "现场 08",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-009",
+          "alt": "模拟项目1 详情图9",
+          "cap": "现场 09",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-010",
+          "alt": "模拟项目1 详情图10",
+          "cap": "现场 10",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-011",
+          "alt": "模拟项目1 详情图11",
+          "cap": "现场 11",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-012",
+          "alt": "模拟项目1 详情图12",
+          "cap": "现场 12",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-013",
+          "alt": "模拟项目1 详情图13",
+          "cap": "现场 13",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-014",
+          "alt": "模拟项目1 详情图14",
+          "cap": "现场 14",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-015",
+          "alt": "模拟项目1 详情图15",
+          "cap": "现场 15",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-016",
+          "alt": "模拟项目1 详情图16",
+          "cap": "现场 16",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-017",
+          "alt": "模拟项目1 详情图17",
+          "cap": "现场 17",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-018",
+          "alt": "模拟项目1 详情图18",
+          "cap": "现场 18",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-019",
+          "alt": "模拟项目1 详情图19",
+          "cap": "现场 19",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-020",
+          "alt": "模拟项目1 详情图20",
+          "cap": "现场 20",
           "pos": "50% 50%"
         }
       ]
     },
     {
-      "id": "ev-auto-booth",
-      "title": "新能源品牌 · 国际车展展台",
-      "cat": "booth",
+      "id": "sim-project-02",
+      "title": "模拟项目02 · 国际车展展台",
+      "cat": "commercial",
       "year": "2024",
       "area": "600 ㎡",
       "place": "上海 · 国家会展中心",
@@ -218,30 +1058,138 @@
       "planning": "前场开放展示吸引人流，中场设发布舞台与环绕看台，后场以半封闭洽谈区承接商务接待，储藏与设备间隐藏于背墙之后。",
       "presentation": "原木格栅、哑光金属与大面积留白构成展台基调，顶部环形灯带勾勒轮廓，品牌色只出现在导视与屏幕界面上。",
       "contribution": "负责方案设计与施工图深化，主导结构与灯光的现场还原，开展前完成两轮全场巡检调整。",
-      "img": "asset:booth",
+      "img": "asset:sim-021",
       "alt": "木格栅与绿植构成的品牌展台效果图",
       "coverCap": "项目概览主图",
       "imgPos": "50% 50%",
       "featured": true,
       "extraImgs": [
         {
-          "src": "",
-          "alt": "项目详情图 1",
-          "cap": "过程 — 草图 / 模型",
+          "src": "asset:sim-022",
+          "alt": "模拟项目2 详情图1",
+          "cap": "现场 01",
           "pos": "50% 50%"
         },
         {
-          "src": "",
-          "alt": "项目详情图 2",
-          "cap": "过程 — 现场 / 落地",
+          "src": "asset:sim-023",
+          "alt": "模拟项目2 详情图2",
+          "cap": "现场 02",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-024",
+          "alt": "模拟项目2 详情图3",
+          "cap": "现场 03",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-025",
+          "alt": "模拟项目2 详情图4",
+          "cap": "现场 04",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-026",
+          "alt": "模拟项目2 详情图5",
+          "cap": "现场 05",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-027",
+          "alt": "模拟项目2 详情图6",
+          "cap": "现场 06",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-028",
+          "alt": "模拟项目2 详情图7",
+          "cap": "现场 07",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-029",
+          "alt": "模拟项目2 详情图8",
+          "cap": "现场 08",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-030",
+          "alt": "模拟项目2 详情图9",
+          "cap": "现场 09",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-031",
+          "alt": "模拟项目2 详情图10",
+          "cap": "现场 10",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-032",
+          "alt": "模拟项目2 详情图11",
+          "cap": "现场 11",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-033",
+          "alt": "模拟项目2 详情图12",
+          "cap": "现场 12",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-034",
+          "alt": "模拟项目2 详情图13",
+          "cap": "现场 13",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-035",
+          "alt": "模拟项目2 详情图14",
+          "cap": "现场 14",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-036",
+          "alt": "模拟项目2 详情图15",
+          "cap": "现场 15",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-037",
+          "alt": "模拟项目2 详情图16",
+          "cap": "现场 16",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-038",
+          "alt": "模拟项目2 详情图17",
+          "cap": "现场 17",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-039",
+          "alt": "模拟项目2 详情图18",
+          "cap": "现场 18",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-040",
+          "alt": "模拟项目2 详情图19",
+          "cap": "现场 19",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-041",
+          "alt": "模拟项目2 详情图20",
+          "cap": "现场 20",
           "pos": "50% 50%"
         }
       ]
     },
     {
-      "id": "beauty-popup",
-      "title": "美妆品牌 · 城市快闪店",
-      "cat": "popup",
+      "id": "sim-project-03",
+      "title": "模拟项目03 · 城市快闪店",
+      "cat": "culture",
       "year": "2023",
       "area": "320 ㎡",
       "place": "成都 · 太古里",
@@ -255,30 +1203,138 @@
       "planning": "入口设排队缓冲区与打卡墙，中段环形展台陈列全线产品，尾端互动屏与领取区收束动线，避免人流对冲。",
       "presentation": "粉蓝撞色与镜面不锈钢制造视觉冲击，霓虹灯带勾勒轮廓，全部结构采用模块化预制件，现场三天完成搭建。",
       "contribution": "负责概念、平面与视觉装置主创，并跟进工厂预制与现场拼装全过程。",
-      "img": "asset:popup",
+      "img": "asset:sim-042",
       "alt": "粉蓝霓虹配色的品牌快闪空间",
       "coverCap": "项目概览主图",
       "imgPos": "50% 50%",
-      "featured": false,
+      "featured": true,
       "extraImgs": [
         {
-          "src": "",
-          "alt": "项目详情图 1",
-          "cap": "过程 — 草图 / 模型",
+          "src": "asset:sim-043",
+          "alt": "模拟项目3 详情图1",
+          "cap": "现场 01",
           "pos": "50% 50%"
         },
         {
-          "src": "",
-          "alt": "项目详情图 2",
-          "cap": "过程 — 现场 / 落地",
+          "src": "asset:sim-044",
+          "alt": "模拟项目3 详情图2",
+          "cap": "现场 02",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-045",
+          "alt": "模拟项目3 详情图3",
+          "cap": "现场 03",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-046",
+          "alt": "模拟项目3 详情图4",
+          "cap": "现场 04",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-047",
+          "alt": "模拟项目3 详情图5",
+          "cap": "现场 05",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-048",
+          "alt": "模拟项目3 详情图6",
+          "cap": "现场 06",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-049",
+          "alt": "模拟项目3 详情图7",
+          "cap": "现场 07",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-050",
+          "alt": "模拟项目3 详情图8",
+          "cap": "现场 08",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-051",
+          "alt": "模拟项目3 详情图9",
+          "cap": "现场 09",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-052",
+          "alt": "模拟项目3 详情图10",
+          "cap": "现场 10",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-053",
+          "alt": "模拟项目3 详情图11",
+          "cap": "现场 11",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-054",
+          "alt": "模拟项目3 详情图12",
+          "cap": "现场 12",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-055",
+          "alt": "模拟项目3 详情图13",
+          "cap": "现场 13",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-056",
+          "alt": "模拟项目3 详情图14",
+          "cap": "现场 14",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-057",
+          "alt": "模拟项目3 详情图15",
+          "cap": "现场 15",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-058",
+          "alt": "模拟项目3 详情图16",
+          "cap": "现场 16",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-059",
+          "alt": "模拟项目3 详情图17",
+          "cap": "现场 17",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-060",
+          "alt": "模拟项目3 详情图18",
+          "cap": "现场 18",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-061",
+          "alt": "模拟项目3 详情图19",
+          "cap": "现场 19",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-062",
+          "alt": "模拟项目3 详情图20",
+          "cap": "现场 20",
           "pos": "50% 50%"
         }
       ]
     },
     {
-      "id": "science-interactive",
-      "title": "科技馆 · 互动多媒体展厅",
-      "cat": "interactive",
+      "id": "sim-project-04",
+      "title": "模拟项目04 · 互动多媒体展厅",
+      "cat": "brand",
       "year": "2023",
       "area": "1 500 ㎡",
       "place": "合肥 · 省科技馆",
@@ -292,29 +1348,137 @@
       "planning": "互动点位沿主线均匀分布并预留操作半径与排队空间，触摸桌成组布置，方便班级团体协作使用。",
       "presentation": "深色空间衬托屏幕内容，设备全部嵌入定制家具，后台采用内容管理系统，馆方培训半天即可独立更新。",
       "contribution": "负责展陈设计与多媒体整合统筹，定义互动内容的信息架构并跟进设备联调。",
-      "img": "asset:interactive",
+      "img": "asset:sim-063",
       "alt": "观众使用触摸桌的互动展厅",
       "coverCap": "项目概览主图",
       "imgPos": "50% 50%",
-      "featured": true,
+      "featured": false,
       "extraImgs": [
         {
-          "src": "",
-          "alt": "项目详情图 1",
-          "cap": "过程 — 草图 / 模型",
+          "src": "asset:sim-064",
+          "alt": "模拟项目4 详情图1",
+          "cap": "现场 01",
           "pos": "50% 50%"
         },
         {
-          "src": "",
-          "alt": "项目详情图 2",
-          "cap": "过程 — 现场 / 落地",
+          "src": "asset:sim-065",
+          "alt": "模拟项目4 详情图2",
+          "cap": "现场 02",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-066",
+          "alt": "模拟项目4 详情图3",
+          "cap": "现场 03",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-067",
+          "alt": "模拟项目4 详情图4",
+          "cap": "现场 04",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-068",
+          "alt": "模拟项目4 详情图5",
+          "cap": "现场 05",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-069",
+          "alt": "模拟项目4 详情图6",
+          "cap": "现场 06",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-070",
+          "alt": "模拟项目4 详情图7",
+          "cap": "现场 07",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-071",
+          "alt": "模拟项目4 详情图8",
+          "cap": "现场 08",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-072",
+          "alt": "模拟项目4 详情图9",
+          "cap": "现场 09",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-073",
+          "alt": "模拟项目4 详情图10",
+          "cap": "现场 10",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-074",
+          "alt": "模拟项目4 详情图11",
+          "cap": "现场 11",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-075",
+          "alt": "模拟项目4 详情图12",
+          "cap": "现场 12",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-076",
+          "alt": "模拟项目4 详情图13",
+          "cap": "现场 13",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-077",
+          "alt": "模拟项目4 详情图14",
+          "cap": "现场 14",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-078",
+          "alt": "模拟项目4 详情图15",
+          "cap": "现场 15",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-079",
+          "alt": "模拟项目4 详情图16",
+          "cap": "现场 16",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-080",
+          "alt": "模拟项目4 详情图17",
+          "cap": "现场 17",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-081",
+          "alt": "模拟项目4 详情图18",
+          "cap": "现场 18",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-082",
+          "alt": "模拟项目4 详情图19",
+          "cap": "现场 19",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-083",
+          "alt": "模拟项目4 详情图20",
+          "cap": "现场 20",
           "pos": "50% 50%"
         }
       ]
     },
     {
-      "id": "paper-landscape",
-      "title": "当代艺术临展 · 纸上山河",
+      "id": "sim-project-05",
+      "title": "模拟项目05 · 纸上山河",
       "cat": "museum",
       "year": "2022",
       "area": "900 ㎡",
@@ -329,30 +1493,138 @@
       "planning": "展线按创作年代与题材交错编排，挂画密度随节奏疏密变化，中段设休息长凳与图录翻阅区。",
       "presentation": "暖灰墙面与可调角度射灯构成基础，展签采用统一的小幅面系统，重点作品以独立展柜与低位照明突出。",
       "contribution": "负责展陈设计与布展现场统筹，制定挂陈模数与照明角度标准，十天内完成全部布展。",
-      "img": "asset:galleryLong",
+      "img": "asset:sim-084",
       "alt": "长廊式画廊展厅，两侧挂画与镜面地面",
       "coverCap": "项目概览主图",
       "imgPos": "50% 50%",
       "featured": false,
       "extraImgs": [
         {
-          "src": "",
-          "alt": "项目详情图 1",
-          "cap": "过程 — 草图 / 模型",
+          "src": "asset:sim-085",
+          "alt": "模拟项目5 详情图1",
+          "cap": "现场 01",
           "pos": "50% 50%"
         },
         {
-          "src": "",
-          "alt": "项目详情图 2",
-          "cap": "过程 — 现场 / 落地",
+          "src": "asset:sim-086",
+          "alt": "模拟项目5 详情图2",
+          "cap": "现场 02",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-087",
+          "alt": "模拟项目5 详情图3",
+          "cap": "现场 03",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-088",
+          "alt": "模拟项目5 详情图4",
+          "cap": "现场 04",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-089",
+          "alt": "模拟项目5 详情图5",
+          "cap": "现场 05",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-090",
+          "alt": "模拟项目5 详情图6",
+          "cap": "现场 06",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-091",
+          "alt": "模拟项目5 详情图7",
+          "cap": "现场 07",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-092",
+          "alt": "模拟项目5 详情图8",
+          "cap": "现场 08",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-093",
+          "alt": "模拟项目5 详情图9",
+          "cap": "现场 09",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-094",
+          "alt": "模拟项目5 详情图10",
+          "cap": "现场 10",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-095",
+          "alt": "模拟项目5 详情图11",
+          "cap": "现场 11",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-096",
+          "alt": "模拟项目5 详情图12",
+          "cap": "现场 12",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-097",
+          "alt": "模拟项目5 详情图13",
+          "cap": "现场 13",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-098",
+          "alt": "模拟项目5 详情图14",
+          "cap": "现场 14",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-099",
+          "alt": "模拟项目5 详情图15",
+          "cap": "现场 15",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-100",
+          "alt": "模拟项目5 详情图16",
+          "cap": "现场 16",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-101",
+          "alt": "模拟项目5 详情图17",
+          "cap": "现场 17",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-102",
+          "alt": "模拟项目5 详情图18",
+          "cap": "现场 18",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-103",
+          "alt": "模拟项目5 详情图19",
+          "cap": "现场 19",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-104",
+          "alt": "模拟项目5 详情图20",
+          "cap": "现场 20",
           "pos": "50% 50%"
         }
       ]
     },
     {
-      "id": "ocean-immersive",
-      "title": "沉浸式影像空间 · 海洋之境",
-      "cat": "interactive",
+      "id": "sim-project-06",
+      "title": "模拟项目06 · 海洋之境",
+      "cat": "commercial",
       "year": "2022",
       "area": "450 ㎡",
       "place": "青岛 · 海洋博物馆",
@@ -366,22 +1638,1000 @@
       "planning": "入口缓冲带降低光线与声音落差，阶梯座席保证后排视线，进出动线分离避免场次之间互相干扰。",
       "presentation": "整墙 LED 采用高刷新规格避免拍摄摩尔纹，墙面与地面做声学吸音处理，座席区仅保留低位引导光。",
       "contribution": "负责空间设计与内容统筹，定义影像分镜的空间对应关系并跟进声场调试。",
-      "img": "asset:led",
+      "img": "asset:sim-105",
       "alt": "观众观看大型 LED 影像墙的展厅",
       "coverCap": "项目概览主图",
       "imgPos": "50% 50%",
       "featured": false,
       "extraImgs": [
         {
-          "src": "",
-          "alt": "项目详情图 1",
-          "cap": "过程 — 草图 / 模型",
+          "src": "asset:sim-106",
+          "alt": "模拟项目6 详情图1",
+          "cap": "现场 01",
           "pos": "50% 50%"
         },
         {
-          "src": "",
-          "alt": "项目详情图 2",
-          "cap": "过程 — 现场 / 落地",
+          "src": "asset:sim-107",
+          "alt": "模拟项目6 详情图2",
+          "cap": "现场 02",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-108",
+          "alt": "模拟项目6 详情图3",
+          "cap": "现场 03",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-109",
+          "alt": "模拟项目6 详情图4",
+          "cap": "现场 04",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-110",
+          "alt": "模拟项目6 详情图5",
+          "cap": "现场 05",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-111",
+          "alt": "模拟项目6 详情图6",
+          "cap": "现场 06",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-112",
+          "alt": "模拟项目6 详情图7",
+          "cap": "现场 07",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-113",
+          "alt": "模拟项目6 详情图8",
+          "cap": "现场 08",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-114",
+          "alt": "模拟项目6 详情图9",
+          "cap": "现场 09",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-115",
+          "alt": "模拟项目6 详情图10",
+          "cap": "现场 10",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-116",
+          "alt": "模拟项目6 详情图11",
+          "cap": "现场 11",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-117",
+          "alt": "模拟项目6 详情图12",
+          "cap": "现场 12",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-118",
+          "alt": "模拟项目6 详情图13",
+          "cap": "现场 13",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-119",
+          "alt": "模拟项目6 详情图14",
+          "cap": "现场 14",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-120",
+          "alt": "模拟项目6 详情图15",
+          "cap": "现场 15",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-121",
+          "alt": "模拟项目6 详情图16",
+          "cap": "现场 16",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-122",
+          "alt": "模拟项目6 详情图17",
+          "cap": "现场 17",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-123",
+          "alt": "模拟项目6 详情图18",
+          "cap": "现场 18",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-124",
+          "alt": "模拟项目6 详情图19",
+          "cap": "现场 19",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-125",
+          "alt": "模拟项目6 详情图20",
+          "cap": "现场 20",
+          "pos": "50% 50%"
+        }
+      ]
+    },
+    {
+      "id": "sim-project-07",
+      "title": "模拟项目07 · 历史文化常设展",
+      "cat": "culture",
+      "year": "2024",
+      "area": "2 800 ㎡",
+      "place": "苏州 · 市博物馆",
+      "role": "主创设计",
+      "partner": "馆方 / 策展团队",
+      "overview": "以一条时间长河串联城市史展品与图文，弧形墙面与悬挂织物划分章节，观众沿动线自然推进，在行走中读完一座城的变迁。",
+      "challenge": "通史陈列长期以编年罗列为主，馆方希望改成可感知的城市故事；场地为既有建筑改造，层高与柱网限制较多，需要在有限条件下重塑参观体验。",
+      "outcome": "展览已开馆交付：六个章节沿单向环形动线依次展开，出口回收至序厅形成闭环，观众沿弧形展墙行走即可读完一座城市的变迁。",
+      "background": "委托来自苏州市博物馆的常设展更新，合作方为馆方与策展团队。场地是既有建筑改造，层高与柱网已经定型，展陈只能在现有的空间骨架内重新组织。",
+      "concept": "以「长河」为核心意象，用连续的弧形展墙模拟河道转折，每个转弯开启一个新的历史章节，水位线成为贯穿全展的图文基线。",
+      "planning": "单向环形动线串联六个章节，章节之间设置缓冲带与休息点，重点展品前预留驻足与讲解空间，出口处回收至序厅形成闭环。",
+      "presentation": "深灰基底配暖色重点照明，图文版面采用统一网格系统，悬挂织物柔化声场并暗示水面意象，营造沉静而流动的氛围。",
+      "contribution": "负责概念与平面主创、重点展项深化，并驻场跟进图文制作与灯光调试，直至开馆交付。",
+      "img": "asset:sim-126",
+      "alt": "弧形图文墙与悬挂织物构成的文化展厅",
+      "coverCap": "项目概览主图",
+      "imgPos": "50% 50%",
+      "featured": false,
+      "extraImgs": [
+        {
+          "src": "asset:sim-127",
+          "alt": "模拟项目7 详情图1",
+          "cap": "现场 01",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-128",
+          "alt": "模拟项目7 详情图2",
+          "cap": "现场 02",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-129",
+          "alt": "模拟项目7 详情图3",
+          "cap": "现场 03",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-130",
+          "alt": "模拟项目7 详情图4",
+          "cap": "现场 04",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-131",
+          "alt": "模拟项目7 详情图5",
+          "cap": "现场 05",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-132",
+          "alt": "模拟项目7 详情图6",
+          "cap": "现场 06",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-133",
+          "alt": "模拟项目7 详情图7",
+          "cap": "现场 07",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-134",
+          "alt": "模拟项目7 详情图8",
+          "cap": "现场 08",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-135",
+          "alt": "模拟项目7 详情图9",
+          "cap": "现场 09",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-136",
+          "alt": "模拟项目7 详情图10",
+          "cap": "现场 10",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-137",
+          "alt": "模拟项目7 详情图11",
+          "cap": "现场 11",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-138",
+          "alt": "模拟项目7 详情图12",
+          "cap": "现场 12",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-139",
+          "alt": "模拟项目7 详情图13",
+          "cap": "现场 13",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-140",
+          "alt": "模拟项目7 详情图14",
+          "cap": "现场 14",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-141",
+          "alt": "模拟项目7 详情图15",
+          "cap": "现场 15",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-142",
+          "alt": "模拟项目7 详情图16",
+          "cap": "现场 16",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-143",
+          "alt": "模拟项目7 详情图17",
+          "cap": "现场 17",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-144",
+          "alt": "模拟项目7 详情图18",
+          "cap": "现场 18",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-145",
+          "alt": "模拟项目7 详情图19",
+          "cap": "现场 19",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-146",
+          "alt": "模拟项目7 详情图20",
+          "cap": "现场 20",
+          "pos": "50% 50%"
+        }
+      ]
+    },
+    {
+      "id": "sim-project-08",
+      "title": "模拟项目08 · 国际车展展台",
+      "cat": "brand",
+      "year": "2024",
+      "area": "600 ㎡",
+      "place": "上海 · 国家会展中心",
+      "role": "方案 + 深化",
+      "partner": "品牌方",
+      "overview": "开放式展台以木格栅拱门形成入口记忆点，内部依次承接新车发布、产品展示与商务洽谈，兼顾人流导入与停留转化。",
+      "challenge": "品牌首次以独立展台参加国际车展，需要在强手如林的展馆里建立识别度，同时满足发布会、媒体日与公众日的不同使用模式。",
+      "outcome": "开放式展台顺利开展：前场展示导入人流，中场发布舞台与环绕看台承接活动，后场半封闭洽谈区承接商务接待，三种使用模式在同一空间内切换。",
+      "background": "委托来自新能源品牌方，项目位于上海国家会展中心，是该品牌首次以独立展台参加国际车展；同一空间要先后承接发布会、媒体日与公众日三种使用模式。",
+      "concept": "以「林间驿站」呼应品牌的新能源定位，木格栅与绿植构成入口拱门，内部以留白展场突出车辆本身。",
+      "planning": "前场开放展示吸引人流，中场设发布舞台与环绕看台，后场以半封闭洽谈区承接商务接待，储藏与设备间隐藏于背墙之后。",
+      "presentation": "原木格栅、哑光金属与大面积留白构成展台基调，顶部环形灯带勾勒轮廓，品牌色只出现在导视与屏幕界面上。",
+      "contribution": "负责方案设计与施工图深化，主导结构与灯光的现场还原，开展前完成两轮全场巡检调整。",
+      "img": "asset:sim-147",
+      "alt": "木格栅与绿植构成的品牌展台效果图",
+      "coverCap": "项目概览主图",
+      "imgPos": "50% 50%",
+      "featured": false,
+      "extraImgs": [
+        {
+          "src": "asset:sim-148",
+          "alt": "模拟项目8 详情图1",
+          "cap": "现场 01",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-149",
+          "alt": "模拟项目8 详情图2",
+          "cap": "现场 02",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-150",
+          "alt": "模拟项目8 详情图3",
+          "cap": "现场 03",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-151",
+          "alt": "模拟项目8 详情图4",
+          "cap": "现场 04",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-152",
+          "alt": "模拟项目8 详情图5",
+          "cap": "现场 05",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-153",
+          "alt": "模拟项目8 详情图6",
+          "cap": "现场 06",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-154",
+          "alt": "模拟项目8 详情图7",
+          "cap": "现场 07",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-155",
+          "alt": "模拟项目8 详情图8",
+          "cap": "现场 08",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-156",
+          "alt": "模拟项目8 详情图9",
+          "cap": "现场 09",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-157",
+          "alt": "模拟项目8 详情图10",
+          "cap": "现场 10",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-158",
+          "alt": "模拟项目8 详情图11",
+          "cap": "现场 11",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-159",
+          "alt": "模拟项目8 详情图12",
+          "cap": "现场 12",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-160",
+          "alt": "模拟项目8 详情图13",
+          "cap": "现场 13",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-161",
+          "alt": "模拟项目8 详情图14",
+          "cap": "现场 14",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-162",
+          "alt": "模拟项目8 详情图15",
+          "cap": "现场 15",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-163",
+          "alt": "模拟项目8 详情图16",
+          "cap": "现场 16",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-164",
+          "alt": "模拟项目8 详情图17",
+          "cap": "现场 17",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-165",
+          "alt": "模拟项目8 详情图18",
+          "cap": "现场 18",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-166",
+          "alt": "模拟项目8 详情图19",
+          "cap": "现场 19",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-167",
+          "alt": "模拟项目8 详情图20",
+          "cap": "现场 20",
+          "pos": "50% 50%"
+        }
+      ]
+    },
+    {
+      "id": "sim-project-09",
+      "title": "模拟项目09 · 城市快闪店",
+      "cat": "museum",
+      "year": "2023",
+      "area": "320 ㎡",
+      "place": "成都 · 太古里",
+      "role": "主创设计",
+      "partner": "品牌方",
+      "overview": "高饱和色彩与霓虹灯带打造强打卡属性的短期空间，圆形展陈口与互动屏引导拍照分享，开业首周末日均到店破万人次。",
+      "challenge": "品牌为新品上市造势，档期只有三周，点位位于商场中庭，需要在不破坏既有地面的前提下快速搭建、快速撤场。",
+      "outcome": "快闪店如期开业：模块化结构三天完成现场搭建，圆形展陈口与互动屏引导拍照分享，开业首周末日均到店破万人次。",
+      "background": "项目是美妆品牌为新品上市设置的城市快闪店，位于成都太古里商场中庭，320 ㎡空间只开放三周，属于典型的短期零售点位。",
+      "concept": "以「色彩实验室」为主题，把产品色号放大成空间装置，观众在试色、拍照与分享之间完成一次品牌体验。",
+      "planning": "入口设排队缓冲区与打卡墙，中段环形展台陈列全线产品，尾端互动屏与领取区收束动线，避免人流对冲。",
+      "presentation": "粉蓝撞色与镜面不锈钢制造视觉冲击，霓虹灯带勾勒轮廓，全部结构采用模块化预制件，现场三天完成搭建。",
+      "contribution": "负责概念、平面与视觉装置主创，并跟进工厂预制与现场拼装全过程。",
+      "img": "asset:sim-168",
+      "alt": "粉蓝霓虹配色的品牌快闪空间",
+      "coverCap": "项目概览主图",
+      "imgPos": "50% 50%",
+      "featured": false,
+      "extraImgs": [
+        {
+          "src": "asset:sim-169",
+          "alt": "模拟项目9 详情图1",
+          "cap": "现场 01",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-170",
+          "alt": "模拟项目9 详情图2",
+          "cap": "现场 02",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-171",
+          "alt": "模拟项目9 详情图3",
+          "cap": "现场 03",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-172",
+          "alt": "模拟项目9 详情图4",
+          "cap": "现场 04",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-173",
+          "alt": "模拟项目9 详情图5",
+          "cap": "现场 05",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-174",
+          "alt": "模拟项目9 详情图6",
+          "cap": "现场 06",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-175",
+          "alt": "模拟项目9 详情图7",
+          "cap": "现场 07",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-176",
+          "alt": "模拟项目9 详情图8",
+          "cap": "现场 08",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-177",
+          "alt": "模拟项目9 详情图9",
+          "cap": "现场 09",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-178",
+          "alt": "模拟项目9 详情图10",
+          "cap": "现场 10",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-179",
+          "alt": "模拟项目9 详情图11",
+          "cap": "现场 11",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-180",
+          "alt": "模拟项目9 详情图12",
+          "cap": "现场 12",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-181",
+          "alt": "模拟项目9 详情图13",
+          "cap": "现场 13",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-182",
+          "alt": "模拟项目9 详情图14",
+          "cap": "现场 14",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-183",
+          "alt": "模拟项目9 详情图15",
+          "cap": "现场 15",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-184",
+          "alt": "模拟项目9 详情图16",
+          "cap": "现场 16",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-185",
+          "alt": "模拟项目9 详情图17",
+          "cap": "现场 17",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-186",
+          "alt": "模拟项目9 详情图18",
+          "cap": "现场 18",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-187",
+          "alt": "模拟项目9 详情图19",
+          "cap": "现场 19",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-188",
+          "alt": "模拟项目9 详情图20",
+          "cap": "现场 20",
+          "pos": "50% 50%"
+        }
+      ]
+    },
+    {
+      "id": "sim-project-10",
+      "title": "模拟项目10 · 互动多媒体展厅",
+      "cat": "commercial",
+      "year": "2023",
+      "area": "1 500 ㎡",
+      "place": "合肥 · 省科技馆",
+      "role": "展陈 + 多媒体整合",
+      "partner": "馆方 / 技术方",
+      "overview": "大型图文墙配合多点触摸桌，观众可自行调取档案与影像，静态展陈与数字内容互相补充，延长平均停留时间。",
+      "challenge": "展厅面向青少年观众，传统图文展板吸引力不足；馆方希望引入互动装置，但内容更新必须能由馆方人员自行完成。",
+      "outcome": "展厅完成交付：大型图文墙建立知识框架，多点触摸桌供观众自行调取档案与影像；内容后台可由馆方人员独立更新，培训半天即可上手。",
+      "background": "委托来自合肥省科技馆，展厅面向青少年观众，馆方与技术方共同参与；展陈与多媒体装置需要同步设计、同步联调。",
+      "concept": "以「可探索的知识地图」组织内容，静态图文负责建立框架，互动终端负责深入探索，两层信息互不干扰。",
+      "planning": "互动点位沿主线均匀分布并预留操作半径与排队空间，触摸桌成组布置，方便班级团体协作使用。",
+      "presentation": "深色空间衬托屏幕内容，设备全部嵌入定制家具，后台采用内容管理系统，馆方培训半天即可独立更新。",
+      "contribution": "负责展陈设计与多媒体整合统筹，定义互动内容的信息架构并跟进设备联调。",
+      "img": "asset:sim-189",
+      "alt": "观众使用触摸桌的互动展厅",
+      "coverCap": "项目概览主图",
+      "imgPos": "50% 50%",
+      "featured": false,
+      "extraImgs": [
+        {
+          "src": "asset:sim-190",
+          "alt": "模拟项目10 详情图1",
+          "cap": "现场 01",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-191",
+          "alt": "模拟项目10 详情图2",
+          "cap": "现场 02",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-192",
+          "alt": "模拟项目10 详情图3",
+          "cap": "现场 03",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-193",
+          "alt": "模拟项目10 详情图4",
+          "cap": "现场 04",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-194",
+          "alt": "模拟项目10 详情图5",
+          "cap": "现场 05",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-195",
+          "alt": "模拟项目10 详情图6",
+          "cap": "现场 06",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-196",
+          "alt": "模拟项目10 详情图7",
+          "cap": "现场 07",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-197",
+          "alt": "模拟项目10 详情图8",
+          "cap": "现场 08",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-198",
+          "alt": "模拟项目10 详情图9",
+          "cap": "现场 09",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-199",
+          "alt": "模拟项目10 详情图10",
+          "cap": "现场 10",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-200",
+          "alt": "模拟项目10 详情图11",
+          "cap": "现场 11",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-201",
+          "alt": "模拟项目10 详情图12",
+          "cap": "现场 12",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-202",
+          "alt": "模拟项目10 详情图13",
+          "cap": "现场 13",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-203",
+          "alt": "模拟项目10 详情图14",
+          "cap": "现场 14",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-204",
+          "alt": "模拟项目10 详情图15",
+          "cap": "现场 15",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-205",
+          "alt": "模拟项目10 详情图16",
+          "cap": "现场 16",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-206",
+          "alt": "模拟项目10 详情图17",
+          "cap": "现场 17",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-207",
+          "alt": "模拟项目10 详情图18",
+          "cap": "现场 18",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-208",
+          "alt": "模拟项目10 详情图19",
+          "cap": "现场 19",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-209",
+          "alt": "模拟项目10 详情图20",
+          "cap": "现场 20",
+          "pos": "50% 50%"
+        }
+      ]
+    },
+    {
+      "id": "sim-project-11",
+      "title": "模拟项目11 · 纸上山河",
+      "cat": "culture",
+      "year": "2022",
+      "area": "900 ㎡",
+      "place": "南京 · 市美术馆",
+      "role": "展陈设计",
+      "partner": "策展团队",
+      "overview": "长廊式展线以对称挂画与重点照明营造仪式感，留白墙面让作品成为主角，观展节奏在行进与驻足之间自然呼吸。",
+      "challenge": "展览汇集三十余位艺术家的纸上作品，尺幅差异大、保存条件严苛，布展周期只有十天，需要一套可快速调整的挂陈系统。",
+      "outcome": "临展如期开展：长廊展线以对称挂画与重点照明营造仪式感，挂陈模数与照明角度形成可复用的布展标准，十天内完成全部布展。",
+      "background": "项目位于南京市美术馆，是与策展团队合作的当代艺术临展「纸上山河」；展线为长廊式空间，三十余位艺术家的纸上作品要在十天布展期内全部上墙。",
+      "concept": "以「游园」对应纸上山水的意境，展线不追求直达，而是用转折与对景制造步移景异的观看体验。",
+      "planning": "展线按创作年代与题材交错编排，挂画密度随节奏疏密变化，中段设休息长凳与图录翻阅区。",
+      "presentation": "暖灰墙面与可调角度射灯构成基础，展签采用统一的小幅面系统，重点作品以独立展柜与低位照明突出。",
+      "contribution": "负责展陈设计与布展现场统筹，制定挂陈模数与照明角度标准，十天内完成全部布展。",
+      "img": "asset:sim-210",
+      "alt": "长廊式画廊展厅，两侧挂画与镜面地面",
+      "coverCap": "项目概览主图",
+      "imgPos": "50% 50%",
+      "featured": false,
+      "extraImgs": [
+        {
+          "src": "asset:sim-211",
+          "alt": "模拟项目11 详情图1",
+          "cap": "现场 01",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-212",
+          "alt": "模拟项目11 详情图2",
+          "cap": "现场 02",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-213",
+          "alt": "模拟项目11 详情图3",
+          "cap": "现场 03",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-214",
+          "alt": "模拟项目11 详情图4",
+          "cap": "现场 04",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-215",
+          "alt": "模拟项目11 详情图5",
+          "cap": "现场 05",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-216",
+          "alt": "模拟项目11 详情图6",
+          "cap": "现场 06",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-217",
+          "alt": "模拟项目11 详情图7",
+          "cap": "现场 07",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-218",
+          "alt": "模拟项目11 详情图8",
+          "cap": "现场 08",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-219",
+          "alt": "模拟项目11 详情图9",
+          "cap": "现场 09",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-220",
+          "alt": "模拟项目11 详情图10",
+          "cap": "现场 10",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-221",
+          "alt": "模拟项目11 详情图11",
+          "cap": "现场 11",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-222",
+          "alt": "模拟项目11 详情图12",
+          "cap": "现场 12",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-223",
+          "alt": "模拟项目11 详情图13",
+          "cap": "现场 13",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-224",
+          "alt": "模拟项目11 详情图14",
+          "cap": "现场 14",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-225",
+          "alt": "模拟项目11 详情图15",
+          "cap": "现场 15",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-226",
+          "alt": "模拟项目11 详情图16",
+          "cap": "现场 16",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-227",
+          "alt": "模拟项目11 详情图17",
+          "cap": "现场 17",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-228",
+          "alt": "模拟项目11 详情图18",
+          "cap": "现场 18",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-229",
+          "alt": "模拟项目11 详情图19",
+          "cap": "现场 19",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-230",
+          "alt": "模拟项目11 详情图20",
+          "cap": "现场 20",
+          "pos": "50% 50%"
+        }
+      ]
+    },
+    {
+      "id": "sim-project-12",
+      "title": "模拟项目12 · 海洋之境",
+      "cat": "brand",
+      "year": "2022",
+      "area": "450 ㎡",
+      "place": "青岛 · 海洋博物馆",
+      "role": "空间 + 内容统筹",
+      "partner": "馆方 / 内容方",
+      "overview": "整面 LED 影像墙配合环绕声场构成沉浸式章节，座席区控制观看节奏与停留时长，成为全馆人气最高的停留点。",
+      "challenge": "展厅位于参观流线的中段，馆方希望设置一处可休整、可沉浸的节点，缓解前后展区的参观疲劳。",
+      "outcome": "影像空间成为全馆人气最高的停留点：整面 LED 影像墙与环绕声场构成十二分钟的「下潜」章节，座席区控制观看节奏与停留时长。",
+      "background": "项目位于青岛海洋博物馆参观流线的中段，由馆方与内容方共同委托；它不是独立展厅，而是整条流线中途的一处休整与沉浸节点。",
+      "concept": "以「下潜」模拟从海面到深海的垂直旅程，影像、声场与灯光随深度渐变，观众在十二分钟里完成一次深潜。",
+      "planning": "入口缓冲带降低光线与声音落差，阶梯座席保证后排视线，进出动线分离避免场次之间互相干扰。",
+      "presentation": "整墙 LED 采用高刷新规格避免拍摄摩尔纹，墙面与地面做声学吸音处理，座席区仅保留低位引导光。",
+      "contribution": "负责空间设计与内容统筹，定义影像分镜的空间对应关系并跟进声场调试。",
+      "img": "asset:sim-231",
+      "alt": "观众观看大型 LED 影像墙的展厅",
+      "coverCap": "项目概览主图",
+      "imgPos": "50% 50%",
+      "featured": false,
+      "extraImgs": [
+        {
+          "src": "asset:sim-232",
+          "alt": "模拟项目12 详情图1",
+          "cap": "现场 01",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-233",
+          "alt": "模拟项目12 详情图2",
+          "cap": "现场 02",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-234",
+          "alt": "模拟项目12 详情图3",
+          "cap": "现场 03",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-235",
+          "alt": "模拟项目12 详情图4",
+          "cap": "现场 04",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-236",
+          "alt": "模拟项目12 详情图5",
+          "cap": "现场 05",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-237",
+          "alt": "模拟项目12 详情图6",
+          "cap": "现场 06",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-238",
+          "alt": "模拟项目12 详情图7",
+          "cap": "现场 07",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-239",
+          "alt": "模拟项目12 详情图8",
+          "cap": "现场 08",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-240",
+          "alt": "模拟项目12 详情图9",
+          "cap": "现场 09",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-241",
+          "alt": "模拟项目12 详情图10",
+          "cap": "现场 10",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-242",
+          "alt": "模拟项目12 详情图11",
+          "cap": "现场 11",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-243",
+          "alt": "模拟项目12 详情图12",
+          "cap": "现场 12",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-244",
+          "alt": "模拟项目12 详情图13",
+          "cap": "现场 13",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-245",
+          "alt": "模拟项目12 详情图14",
+          "cap": "现场 14",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-246",
+          "alt": "模拟项目12 详情图15",
+          "cap": "现场 15",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-247",
+          "alt": "模拟项目12 详情图16",
+          "cap": "现场 16",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-248",
+          "alt": "模拟项目12 详情图17",
+          "cap": "现场 17",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-249",
+          "alt": "模拟项目12 详情图18",
+          "cap": "现场 18",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-250",
+          "alt": "模拟项目12 详情图19",
+          "cap": "现场 19",
+          "pos": "50% 50%"
+        },
+        {
+          "src": "asset:sim-251",
+          "alt": "模拟项目12 详情图20",
+          "cap": "现场 20",
           "pos": "50% 50%"
         }
       ]
