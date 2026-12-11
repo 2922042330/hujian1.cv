@@ -1,5 +1,5 @@
 {
-  "_savedAt": 1796988959096,
+  "_savedAt": 1796989270832,
   "assets": {
     "gallery": {
       "src": "assets/img-7744487829d4b7c691bb.webp"
@@ -14,7 +14,7 @@
       "src": "assets/img-6ca340a3180b60aa6fcb.webp"
     },
     "booth": {
-      "src": "asset:booth-white"
+      "src": "assets/img-40d325fc368b9f9c1063.webp"
     },
     "popup": {
       "src": "assets/img-2a89da201f849e63b670.webp"
@@ -23,10 +23,10 @@
       "src": "assets/img-3bd2185d3e874ea7f72e.webp"
     },
     "galleryLong": {
-      "src": "asset:gallery-long"
+      "src": "assets/img-29b02f8e4a2b3e5ecdad.webp"
     },
     "led": {
-      "src": "asset:led-wall"
+      "src": "assets/img-7566743702eaa0c8ef29.webp"
     }
   },
   "profile": {
