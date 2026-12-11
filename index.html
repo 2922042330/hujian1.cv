@@ -2017,7 +2017,6 @@ if (lbReturnFocus && document.contains(lbReturnFocus)) lbReturnFocus.focus();
 document.getElementById("lbClose").addEventListener("click", lbCloseFn);
 document.getElementById("lbPrev").addEventListener("click", function(){ lbShow(lbIdx - 1); });
 document.getElementById("lbNext").addEventListener("click", function(){ lbShow(lbIdx + 1); });
-lbEl.addEventListener("click", function(e){ if (e.target === lbEl || e.target.classList.contains("lb-stage")) lbCloseFn(); });
 document.addEventListener("keydown", function(e){
 if (lbEl.hidden) return;
 if (e.key === "Escape") lbCloseFn();
