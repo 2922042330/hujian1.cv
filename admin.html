@@ -1841,6 +1841,7 @@ var h = 5381;
 for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
 return h.toString(36) + "-" + s.length.toString(36);
 }
+function assetSrcOf(entry){ return typeof entry === "string" ? entry : (entry && entry.src) || ""; }
 function registerAssetIn(store, src){
 if (!src) return "";
 if (String(src).indexOf("asset:") === 0) {
@@ -1871,7 +1872,7 @@ var v = holder[key];
 if (!v) { holder[key] = ""; return; }
 if (String(v).indexOf("asset:") === 0) {
 var id = String(v).slice(6);
-var src = (store.assets && store.assets[id] && store.assets[id].src) || (sourceAssets && sourceAssets[id] && sourceAssets[id].src);
+var src = assetSrcOf(store.assets && store.assets[id]) || assetSrcOf(sourceAssets && sourceAssets[id]);
 if (src) { store.assets[id] = { src:src }; holder[key] = v; return; }
 }
 holder[key] = registerAssetIn(store, String(v));
@@ -1897,7 +1898,7 @@ function mergeData(src){
 var d = JSON.parse(JSON.stringify(FACTORY));
 if (!src || typeof src !== "object") return d;
 if (src.assets && typeof src.assets === "object") {
-Object.keys(src.assets).forEach(function(id){ if (src.assets[id] && src.assets[id].src) d.assets[id] = { src:String(src.assets[id].src) }; });
+Object.keys(src.assets).forEach(function(id){ var s = assetSrcOf(src.assets[id]); if (s) d.assets[id] = { src:String(s) }; });
 }
 d.profile = Object.assign({}, FACTORY.profile, src.profile || {});
 if (d.profile.photoCaption === "FIG. A — 工作影像 / 个人照片") d.profile.photoCaption = FACTORY.profile.photoCaption;
@@ -3291,11 +3292,44 @@ return btoa(out);
 function ghHex(buf){
 return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ("0" + b.toString(16)).slice(-2); }).join("");
 }
+/* 纯 JS SHA-1：http 非安全上下文下 crypto.subtle 不可用（undefined.digest 报错），
+   发布哈希必须有回退；结果与 crypto.subtle / git blob SHA 完全一致 */
+function ghSha1Hex(bytes){
+var ml = bytes.length, total = ((ml + 9 + 63) >> 6) << 6;
+var msg = new Uint8Array(total); msg.set(bytes); msg[ml] = 0x80;
+var dv = new DataView(msg.buffer);
+dv.setUint32(total - 4, (ml << 3) >>> 0);
+dv.setUint32(total - 8, Math.floor(ml / 536870912));
+var h0 = 0x67452301, h1 = 0xEFCDAB89, h2 = 0x98BADCFE, h3 = 0x10325476, h4 = 0xC3D2E1F0;
+var w = new Int32Array(80);
+for (var off = 0; off < total; off += 64) {
+for (var i = 0; i < 16; i++) w[i] = dv.getInt32(off + i * 4);
+for (var i = 16; i < 80; i++) { var x = w[i-3] ^ w[i-8] ^ w[i-14] ^ w[i-16]; w[i] = (x << 1) | (x >>> 31); }
+var a = h0, b = h1, c = h2, d = h3, e = h4;
+for (var i = 0; i < 80; i++) {
+var f, k;
+if (i < 20) { f = (b & c) | (~b & d); k = 0x5A827999; }
+else if (i < 40) { f = b ^ c ^ d; k = 0x6ED9EBA1; }
+else if (i < 60) { f = (b & c) | (b & d) | (c & d); k = 0x8F1BBCDC; }
+else { f = b ^ c ^ d; k = 0xCA62C1D6; }
+var tmp = (((a << 5) | (a >>> 27)) + f + e + k + w[i]) | 0;
+e = d; d = c; c = (b << 30) | (b >>> 2); b = a; a = tmp;
+}
+h0 = (h0 + a) | 0; h1 = (h1 + b) | 0; h2 = (h2 + c) | 0; h3 = (h3 + d) | 0; h4 = (h4 + e) | 0;
+}
+return [h0, h1, h2, h3, h4].map(function(h){ return ("0000000" + (h >>> 0).toString(16)).slice(-8); }).join("");
+}
+async function ghDigestHex(algo, bytes){
+if (typeof crypto !== "undefined" && crypto.subtle && crypto.subtle.digest) {
+try { return ghHex(await crypto.subtle.digest(algo, bytes)); } catch (e) { /* 落到纯 JS 回退 */ }
+}
+return ghSha1Hex(bytes);
+}
 async function ghBlobSha(bytes){
 var head = new TextEncoder().encode("blob " + bytes.length + "\0");
 var all = new Uint8Array(head.length + bytes.length);
 all.set(head, 0); all.set(bytes, head.length);
-return ghHex(await crypto.subtle.digest("SHA-1", all));
+return ghDigestHex("SHA-1", all);
 }
 async function ghPublish(opts){
 var fetchFn = opts.fetchFn, token = opts.token, owner = opts.owner, repo = opts.repo;
@@ -3342,7 +3376,7 @@ var prevBytes = new Uint8Array(bin.length);
 for (var bi = 0; bi < bin.length; bi++) prevBytes[bi] = bin.charCodeAt(bi);
 var prevData = JSON.parse(new TextDecoder().decode(prevBytes));
 Object.keys(prevData.assets || {}).forEach(function(id){
-var s = prevData.assets[id] && prevData.assets[id].src;
+var s = assetSrcOf(prevData.assets[id]);
 if (s && String(s).indexOf("assets/") === 0) prevManaged[String(s)] = true;
 });
 } catch (e) { if (e && e.status) throw e; /* 旧 data.json 解析失败则只清理 img-* 上传图 */ }
@@ -3515,14 +3549,14 @@ var pubData = exportData();
 var files = [], seenPath = {};
 var ids = Object.keys(pubData.assets || {});
 for (var i = 0; i < ids.length; i++) {
-var entry = pubData.assets[ids[i]], src = entry && entry.src;
+var entry = pubData.assets[ids[i]];
+if (typeof entry === "string") { entry = { src:entry }; pubData.assets[ids[i]] = entry; }
+var src = entry && entry.src;
 if (!src) continue;
 if (String(src).indexOf("data:") === 0) {
 var bytes = dataUrlToBytes(src);
 var mime = (src.match(/^data:([^;,]+)/) || [])[1] || "image/webp";
-var hash;
-try { hash = ghHex(await crypto.subtle.digest("SHA-256", bytes)).slice(0, 20); }
-catch(e) { hash = hashSrc(src); }
+var hash = (await ghDigestHex("SHA-256", bytes)).slice(0, 20);
 var path = "assets/img-" + hash + "." + (MIME_EXT[mime] || "webp");
 entry.src = path;
 if (!seenPath[path]) { seenPath[path] = true; files.push({ path:path, bytes:bytes }); }
