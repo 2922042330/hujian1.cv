@@ -1230,6 +1230,30 @@ footer.site .f-contact a,footer.site .f-contact button{max-width:100%}
 .f-field textarea{min-height:108px}
 @media (max-width:640px){.extra-editor{grid-template-columns:80px 1fr}.extra-editor .ex-thumb{width:80px;height:60px}}
 /*__PUBLIC_STRIP_END__*/
+
+/* ===== 详情编辑式长文流（参考 WeHow 案例页）：标题/速览/封面大图，随后章节标题+正文+穿插图片，全部统一 16:9 ===== */
+.work .thumb,.p1 .thumb,.p2 .thumb,.p3 .thumb,.p4 .thumb,.p5 .thumb,.p6 .thumb,.sel .thumb{aspect-ratio:16/9}
+.sel .thumb{padding:0}
+.overview .frame{aspect-ratio:16/9}
+.overview .frame img,.overview.is-portrait .frame img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.d-cap{font-size:12.5px;color:var(--muted);line-height:1.8;margin-top:10px;overflow-wrap:anywhere}
+.overview .d-cap{margin-top:12px}
+.d-article{max-width:1080px;margin:0 auto}
+.d-article .lead{font-size:1.02rem;line-height:1.95;color:var(--ink2);margin:clamp(26px,3.5vw,40px) 0 0;overflow-wrap:anywhere}
+.d-chapter{border-bottom:1px solid var(--hair);padding-bottom:clamp(30px,4vw,52px)}
+.d-chapter .d-sec{border-bottom:none;padding-bottom:0}
+.d-imgs{margin-top:clamp(24px,3vw,36px);display:grid;gap:clamp(22px,3vw,36px)}
+.d-row{min-width:0}
+.d-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px);align-items:start}
+.d-img{margin:0;min-width:0}
+.d-img .frame{aspect-ratio:16/9;overflow:hidden;background:var(--field);border:1px solid var(--hair)}
+.d-img .frame button{display:block;width:100%;height:100%;padding:0;border:none;background:none;cursor:zoom-in}
+.d-img img{width:100%;height:100%;object-fit:cover;display:block}
+.d-info{margin-top:clamp(40px,5vw,64px)}
+.d-info h3{margin:0;font-family:var(--disp);font-weight:700;font-size:clamp(20px,2vw,26px);text-transform:uppercase}
+.d-info h3 .gh-cn{font-size:12px;font-weight:500;letter-spacing:.34em;color:var(--muted);margin-left:14px}
+.d-info .spec{max-width:none;margin-top:14px}
+@media (max-width:640px){.d-pair{grid-template-columns:1fr;gap:22px}}
 </style>
 </head>
 <body>
@@ -2313,15 +2337,32 @@ var next = DATA.projects[(idx + 1) % DATA.projects.length];
 var num = ("0" + (idx + 1)).slice(-2);
 var nextNum = ("0" + ((idx + 1) % DATA.projects.length + 1)).slice(-2);
 var extras = (p.extraImgs || []).filter(function(e){ return e && e.src; });
-var figs = "";
-if (extras.length) {
-/* 20+ 张错落网格：宽/宽/标/标/标 循环（6 列），全部懒加载，点击进灯箱看大图 */
-var pat = ["g-wide", "g-wide", "g-std", "g-std", "g-std"];
-figs = '<div class="d-gallery-head"><h3>Gallery<span class="gh-cn">项 目 图 集</span></h3><span class="gh-count">' + extras.length + " PHOTOS — 点击图片放大</span></div>" +
-'<div class="d-figs">' + extras.map(function(ex, i){
-return '<figure class="' + pat[i % pat.length] + '"><div class="frame"><button type="button" data-lb="' + i + '" aria-label="放大查看：' + escA(ex.cap || ex.alt || ("详情图 " + (i + 1))) + '"><img loading="lazy" decoding="async" src="' + escA(resolveSrc(ex.src)) + '" alt="' + escA(ex.alt) + '" style="object-position:' + escA(ex.pos || "50% 50%") + '"></button></div><figcaption class="fig-note"><span>FIG. ' + num + "." + (i + 2) + " — " + esc(ex.cap) + "</span></figcaption></figure>";
-}).join("") + "</div>";
+/* 编辑式长文流：详情图按控制台顺序均分穿插到五个章节（20 张 → 每章 4 张），统一 16:9 裁切，图下 ▲ 图注 */
+function dFig(ex, gi){
+return '<figure class="d-img"><div class="frame"><button type="button" data-lb="' + gi + '" aria-label="放大查看：' + escA(ex.cap || ex.alt || ("详情图 " + (gi + 1))) + '"><img loading="lazy" decoding="async" src="' + escA(resolveSrc(ex.src)) + '" alt="' + escA(ex.alt) + '" style="object-position:' + escA(ex.pos || "50% 50%") + '"></button></div>' +
+(ex.cap ? '<figcaption class="d-cap">▲ ' + esc(ex.cap) + "</figcaption>" : "") + "</figure>";
 }
+function dImgs(list){
+if (!list.length) return "";
+var rows = ['<div class="d-row">' + dFig(list[0].ex, list[0].gi) + "</div>"], i = 1;
+while (i < list.length) {
+if (list.length - i === 1) { rows.push('<div class="d-row">' + dFig(list[i].ex, list[i].gi) + "</div>"); i++; }
+else { rows.push('<div class="d-row d-pair">' + dFig(list[i].ex, list[i].gi) + dFig(list[i + 1].ex, list[i + 1].gi) + "</div>"); i += 2; }
+}
+return '<div class="d-imgs">' + rows.join("") + "</div>";
+}
+var secKeys = ["background", "concept", "planning", "presentation", "contribution"];
+var per = Math.floor(extras.length / secKeys.length), rem = extras.length % secKeys.length, cursor = 0;
+var secImgs = secKeys.map(function(_, si){
+var n = per + (si < rem ? 1 : 0), list = [];
+for (var j = 0; j < n; j++) { list.push({ ex:extras[cursor], gi:cursor }); cursor++; }
+return list;
+});
+var sectionsHtml = secKeys.map(function(key, i){
+var sec = (DATA.detailSections && DATA.detailSections[i]) || {};
+if (!p[key] && !secImgs[i].length) return "";
+return '<div class="d-chapter">' + dSec("SEC. " + ("0" + (i + 1)).slice(-2), sec.en || "", sec.cn || "", p[key] || "") + dImgs(secImgs[i]) + "</div>";
+}).join("");
 detailEl.innerHTML =
 '<div class="detail-head">' +
 '<a class="backlink" href="#/works"><span class="arr">←</span> All Works — 返回作品索引</a>' +
@@ -2342,33 +2383,19 @@ detailEl.innerHTML =
 scanItem("CHALLENGE — 问题", p.challenge) + scanItem("ROLE — 我的角色", p.role) + scanItem("OUTCOME — 结果", p.outcome) +
 "</dl>" +
 '<figure class="overview rv" style="margin-left:0;margin-right:0">' +
-'<div class="ov-grid">' +
 '<div class="frame mask"><img id="ovImg" fetchpriority="high" decoding="async" src="' + escA(resolveSrc(p.img)) + '" alt="' + escA(p.alt) + '" style="object-position:' + escA(p.imgPos || "50% 50%") + '"></div>' +
-'<aside class="ov-side">' +
-'<figcaption class="fig-note"><span>FIG. ' + num + ".1 — " + esc(p.coverCap || "项目概览主图") + "</span></figcaption>" +
-'<dl class="spec">' +
-specRow("LOCATION · 地点", p.place) + specRow("AREA · 面积", p.area) + specRow("YEAR · 时间", p.year) +
-specRow("PARTNER · 合作方", p.partner) + specRow("ROLE · 角色", p.role) +
-"</dl></aside></div>" +
-'<p class="lead">' + esc(p.overview) + "</p>" +
+(p.coverCap ? '<figcaption class="d-cap">▲ ' + esc(p.coverCap) + "</figcaption>" : "") +
 "</figure>" +
-'<div class="d-sections">' +
-[["background"],["concept"],["planning"],["presentation"],["contribution"]].map(function(pair, i){
-var sec = (DATA.detailSections && DATA.detailSections[i]) || {};
-return dSec("SEC. " + ("0" + (i + 1)).slice(-2), sec.en || "", sec.cn || "", p[pair[0]]);
-}).join("") +
-"</div>" + figs +
+'<div class="d-article">' +
+(p.overview ? '<p class="lead">' + esc(p.overview) + "</p>" : "") +
+'<div class="d-sections">' + sectionsHtml + "</div>" +
+'<div class="d-info"><h3>Project Info<span class="gh-cn">项 目 信 息</span></h3>' +
+'<dl class="spec">' +
+specRow("TYPE · 类型", catLabel(p)) + specRow("LOCATION · 位置", p.place) + specRow("AREA · 面积", p.area) +
+specRow("YEAR · 年份", p.year) + specRow("ROLE · 角色", p.role) + specRow("PARTNER · 合作方", p.partner) +
+"</dl></div></div>" +
 '<a class="next-proj" href="#/project/' + encodeURIComponent(next.id) + '"><span class="np-k">NEXT PROJECT — 下一个项目 ( ' + nextNum + ")</span>" +
 '<span class="np-t">' + esc(next.title) + ' <span class="arr">→</span></span></a>';
-var ovImg = document.getElementById("ovImg");
-if (ovImg) {
-var markOrient = function(){
-if (!ovImg.naturalWidth) return;
-var fig = ovImg.closest(".overview");
-if (fig) fig.classList.toggle("is-portrait", ovImg.naturalHeight > ovImg.naturalWidth * 1.05);
-};
-if (ovImg.complete) markOrient(); else ovImg.addEventListener("load", markOrient);
-}
 observeReveals(detailEl);
 }
 
@@ -3082,7 +3109,7 @@ fieldHTML("封面图图注 CAPTION", "coverCap", p.coverCap || "项目概览主�
 '<div class="extra-tools"><button class="big-btn" type="button" id="batchUploadBtn">批量上传详情图（可多选）</button>' +
 '<input type="file" class="sr-file" id="batchUpload" accept="image/*" multiple tabindex="-1" aria-hidden="true">' +
 '<button class="ghost-btn" type="button" id="addExtraImg">+ 新增一张（填 URL）</button></div>' +
-'<p class="extra-status" id="batchStatus">批量上传会自动压缩（最长边 1600px 转 WebP），按选择顺序排在现有图片之后；图注和 ALT 可逐张修改，↑ ↓ 调整顺序。</p>' + extraHTML;
+'<p class="extra-status" id="batchStatus">批量上传会自动压缩（最长边 1600px 转 WebP），按选择顺序排在现有图片之后；图注和 ALT 可逐张修改，↑ ↓ 调整顺序。详情页会按这里的图片顺序，把图片穿插到背景 / 概念 / 规划 / 呈现 / 贡献五个章节中展示（统一 16:9 裁切，图下显示图注），排序即穿插顺序。</p>' + extraHTML;
 projEditorEl.querySelectorAll("[data-pf]").forEach(function(inp){
 inp.addEventListener("input", function(){
 var k = inp.getAttribute("data-pf");
