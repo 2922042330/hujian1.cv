@@ -6,16 +6,16 @@
 <meta name="color-scheme" content="dark" />
 <meta name="description" content="展览展示设计师作品集：博物馆展陈、企业展厅、品牌快闪与互动多媒体空间设计项目。" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="展览展示设计师作品集" />
+<meta property="og:title" content="HJ｜展览展示设计师作品集" />
 <meta property="og:description" content="以空间为媒介，探索内容与体验之间的关系。精选展陈、展台、快闪与互动空间项目。" />
 <meta property="og:image" content="http://hujian1.cv/assets/culture.webp" />
 <meta property="og:image:alt" content="弧形图文墙与悬挂织物构成的文化展厅——展览展示设计项目封面" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="展览展示设计师作品集" />
+<meta name="twitter:title" content="HJ｜展览展示设计师作品集" />
 <meta name="twitter:description" content="以空间为媒介，探索内容与体验之间的关系。精选展陈、展台、快闪与互动空间项目。" />
 <meta name="twitter:image" content="http://hujian1.cv/assets/culture.webp" />
 <link rel="icon" href="data:," />
-<title>陈默｜控制台</title>
+<title>HJ｜控制台</title>
 <meta name="robots" content="noindex, nofollow" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1254,6 +1254,37 @@ footer.site .f-contact a,footer.site .f-contact button{max-width:100%}
 .d-info h3 .gh-cn{font-size:12px;font-weight:500;letter-spacing:.34em;color:var(--muted);margin-left:14px}
 .d-info .spec{max-width:none;margin-top:14px}
 @media (max-width:640px){.d-pair{grid-template-columns:1fr;gap:22px}}
+
+/* ===== 标注修订：页脚声明 / About 能力·经历对齐 / 详情章节正文靠左 / 联系区两栏顶对齐 ===== */
+/* 页脚声明：小字灰，左边缘与页脚品牌/联系方式同一列线；控制台可编辑（footer.notice），清空则整行隐藏 */
+footer.site .f-notice{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--dark-hair);font-size:12px;line-height:1.9;color:var(--dark-mut);overflow-wrap:anywhere}
+footer.site .f-notice:empty{display:none}
+/* About：能力三行 + 经历三行共用同一标签列宽与内容列线、同一行距，与上方正文同左边缘；按钮左对齐同列线 */
+.skill-groups{margin-top:32px}
+.timeline{margin-top:32px}
+.skill-groups .sg,.timeline div{grid-template-columns:220px minmax(0,1fr);gap:24px;padding:16px 0;align-items:baseline}
+.skill-groups .sg h4,.timeline .yr{line-height:1.6}
+.skill-groups .sg p,.timeline p{line-height:1.95;min-width:0;overflow-wrap:anywhere}
+.about-cta{margin-top:32px;text-align:left}
+.about-cta .tlink{margin-left:0}
+/* 项目详情：章节正文移到标题下方、靠左边缘排（WeHow 式单列长文），
+   标题 / 正文 / 图片 / 图注 / 导语 / 项目信息同一左列线，与上方封面大图左边缘同线；正文限宽适读 */
+.d-article{max-width:1080px;margin:0}
+.d-article .lead{max-width:46em;text-align:left}
+.d-chapter .d-sec{display:block;padding:36px 0 0}
+.d-sec h3{margin-top:8px}
+.d-sec p{margin-top:16px;max-width:46em;text-align:left}
+.d-cap{text-align:left}
+/* 联系区：左右两栏顶部同线（左栏首行上边线与右栏首个标签顶边对齐），行线节奏统一 */
+.contact{align-items:start}
+.contact .c-list{margin-top:0}
+.contact form.brief{margin-top:0;padding-top:2px}
+@media (max-width:640px){
+.skill-groups .sg{grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 0}
+.timeline div{grid-template-columns:96px minmax(0,1fr);gap:16px;padding:14px 0}
+.d-chapter .d-sec{padding-top:28px}
+footer.site .f-notice{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -1476,7 +1507,7 @@ footer.site .f-contact a,footer.site .f-contact button{max-width:100%}
 <div class="skill-groups" id="skillGroups" aria-label="能力分类"></div>
 <div class="timeline" id="timelineList" aria-label="经历时间线"></div>
 
-<div style="margin-top:30px"><a class="tlink acc" href="#/contact">发起合作咨询 <span class="arr">→</span></a></div>
+<div class="about-cta"><a class="tlink acc" href="#/contact">发起合作咨询 <span class="arr">→</span></a></div>
 </div>
 </div>
 <div style="height:clamp(48px,7vw,90px)"></div>
@@ -1527,6 +1558,7 @@ footer.site .f-contact a,footer.site .f-contact button{max-width:100%}
 </div>
 <span class="mono">EXHIBITION · SPATIAL DESIGN</span>
 </div>
+<p class="f-notice" data-bind="footer.notice"></p>
 </div>
 </footer>
 
@@ -1659,6 +1691,10 @@ footer.site .f-contact a,footer.site .f-contact button{max-width:100%}
 <label class="f-field"><span>所在地 LOCATION</span><input type="text" data-field="contact.location"></label>
 <label class="f-field"><span>异地 / 驻场 REMOTE</span><input type="text" data-field="contact.remote"></label>
 </div>
+<p class="f-sec">页脚声明 FOOTER NOTICE（显示在网页最底部）</p>
+<div class="f-grid">
+<label class="f-field full"><span>声明文本（清空则不显示）</span><textarea data-field="footer.notice"></textarea></label>
+</div>
 </div>
 
 <div class="cpane" data-pane="projects" hidden>
@@ -1755,7 +1791,7 @@ assets:{
 culture:{src:"assets/culture.webp"}, booth:{src:"assets/booth-white.webp"}, popup:{src:"assets/popup.webp"}, interactive:{src:"assets/interactive.webp"},
 galleryLong:{src:"assets/gallery-long.webp"}, led:{src:"assets/led-wall.webp"}, gallery:{src:"assets/gallery.webp"}, sketch:{src:"assets/sketch.webp"}, studio:{src:"assets/studio.webp"}
 },
-profile:{ name:"陈默", title:"展览展示设计师", specialty:"博物馆展陈与品牌空间", city:"上海", years:"8 年", status:"开放新项目合作", services:"博物馆展陈 / 企业展厅 / 品牌快闪 / 互动多媒体",
+profile:{ name:"HJ", title:"展览展示设计师", specialty:"博物馆展陈与品牌空间", city:"上海", years:"8 年", status:"开放新项目合作", services:"博物馆展陈 / 企业展厅 / 品牌快闪 / 互动多媒体",
 tagline:"以空间为媒介，探索内容与体验之间的关系。",
 positioning:"专注博物馆展陈与品牌空间，擅长把策展内容转译为可漫游的空间叙事",
 credo:"设计，是把信息变成观众愿意停留的体验。",
@@ -1785,6 +1821,7 @@ offerings:[
 detailSections:[
 {en:"Background", cn:"项 目 背 景"},{en:"Concept", cn:"设 计 概 念"},{en:"Planning", cn:"空 间 规 划"},{en:"Spatial Experience", cn:"空 间 表 现"},{en:"Contribution", cn:"个 人 贡 献"}],
 contact:{ email:"h2922042330@gmail.com", phone:"138 0000 0000", wechat:"chenmo_design", social:"小红书 · Behance / chenmo", location:"上海", remote:"可接受异地项目与阶段性驻场" },
+footer:{ notice:"本站作品图片与文字版权归 HJ 及相关合作方所有，未经许可请勿转载或用于商业用途；项目图片仅用于作品展示，如涉及第三方权益请联系删除。" },
 timeline:[
 {year:"2021 — 至今", title:"展览设计机构 · 主创设计师", desc:"负责博物馆常设展与企业展厅的方案主创与深化统筹"},
 {year:"2018 — 2021", title:"文博设计公司 · 展陈设计师", desc:"参与文化场馆展陈设计，完成多个地市级博物馆项目"},
@@ -1927,6 +1964,7 @@ Object.keys(src.assets).forEach(function(id){ var s = assetSrcOf(src.assets[id])
 d.profile = Object.assign({}, FACTORY.profile, src.profile || {});
 if (d.profile.photoCaption === "FIG. A — 工作影像 / 个人照片") d.profile.photoCaption = FACTORY.profile.photoCaption;
 d.contact = Object.assign({}, FACTORY.contact, src.contact || {});
+d.footer = Object.assign({}, FACTORY.footer, src.footer || {});
 d.hero = Object.assign({}, FACTORY.hero, src.hero || {});
 if (Array.isArray(src.heroFocus) && src.heroFocus.length) {
 d.heroFocus = src.heroFocus.slice(0, 3).map(function(f, i){
@@ -2129,7 +2167,7 @@ toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2400);
 function syncConsoleTitle(){
 if (!document.getElementById("console")) return false;
 var nm = DATA.profile && DATA.profile.name ? String(DATA.profile.name).trim() : "";
-document.title = (nm || "陈默") + "｜控制台";
+document.title = (nm || "HJ") + "｜控制台";
 return true;
 }
 function applyData(){
@@ -2436,6 +2474,7 @@ if (lbReturnFocus && document.contains(lbReturnFocus)) lbReturnFocus.focus();
 document.getElementById("lbClose").addEventListener("click", lbCloseFn);
 document.getElementById("lbPrev").addEventListener("click", function(){ lbShow(lbIdx - 1); });
 document.getElementById("lbNext").addEventListener("click", function(){ lbShow(lbIdx + 1); });
+lbEl.addEventListener("click", function(e){ if (e.target === lbEl || e.target.classList.contains("lb-stage")) lbCloseFn(); });
 document.addEventListener("keydown", function(e){
 if (lbEl.hidden) return;
 if (e.key === "Escape") lbCloseFn();
