@@ -1,5 +1,5 @@
 {
-  "_savedAt": 1796992324497,
+  "_savedAt": 1797224603921,
   "assets": {
     "gallery": {
       "src": "assets/img-7744487829d4b7c691bb.webp"
@@ -871,12 +871,15 @@
     }
   ],
   "contact": {
-    "email": "h2922042330@gmail.com",
-    "phone": "13140803080",
+    "email": "xxxxxxxxxx@163.com",
+    "phone": "151xxxxxxxx",
     "wechat": "chenmo_design",
     "social": "小红书 · Behance / chenmo",
     "location": "上海",
     "remote": "可接受异地项目与阶段性驻场"
+  },
+  "footer": {
+    "notice": "本站作品图片与文字版权归作者及相关合作方所有，未经许可请勿转载或用于商业用途；项目图片仅用于作品展示，如涉及第三方权益请联系删除。"
   },
   "timeline": [
     {
