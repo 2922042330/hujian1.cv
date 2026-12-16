@@ -25,6 +25,7 @@
 html.data-pending #heroIndex,html.data-pending #selGrid,html.data-pending #aboutTeaser img,html.data-pending #projectDetail img{visibility:hidden}
 .skip-link{position:fixed;left:16px;top:-64px;z-index:900;background:var(--ink);color:var(--bg);padding:10px 18px;font-weight:700;text-decoration:none;transition:top .2s ease}
 .skip-link:focus{top:16px}
+
 </style>
 <script>document.documentElement.classList.add("data-pending");try{if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("anim-ok");}}catch(e){}</script>
 <style>
@@ -1379,6 +1380,83 @@ footer.site .f-bot{gap:16px}
 .nav nav.open{padding:8px calc(var(--page-gutter)/2) 24px}
 .lightbox{padding-left:16px;padding-right:16px}
 }
+/* ============================================================
+   ANIM-ENHANCE-20261216 动效增强一档（克制高级，黑白+红不变）
+   原则：只动 transform/opacity/clip-path/background-size；
+   隐藏态仍由 JS 加类（.rv-pre/.rv-soft）或 html.anim-ok 控制，
+   JS 失败内容全可见；reduced-motion 在本节末尾全关。
+   ============================================================ */
+/* 封面标题：逐行遮罩上浮加深（不拆字，保红点与字距），错峰拉开 */
+html.anim-ok .hero-title .l1{animation:lineReveal2 .9s cubic-bezier(.19,1,.22,1) both;animation-delay:.1s}
+html.anim-ok .hero-title .l2{animation:lineReveal2 .95s cubic-bezier(.19,1,.22,1) both;animation-delay:.3s}
+@keyframes lineReveal2{from{opacity:0;transform:translateY(.55em);clip-path:inset(-5% 0 105% 0)}55%{opacity:1}to{opacity:1;transform:translateY(0);clip-path:inset(-14% -2% -14% -2%)}}
+html.anim-ok .hero-kicker{animation-duration:.7s;animation-delay:.02s}
+html.anim-ok .hero-pill{animation-delay:.62s}
+html.anim-ok .hero-aside{animation-delay:.72s}
+html.anim-ok .hero-index{animation-delay:.8s}
+html.anim-ok .hero-foot{animation-delay:.88s}
+/* 精选索引行逐行错峰淡入（仅封面入场期） */
+html.anim-ok .hero-index .hi-row{animation:fadeUp .55s cubic-bezier(.22,1,.36,1) both}
+html.anim-ok .hero-index .hi-row:nth-of-type(1){animation-delay:.86s}
+html.anim-ok .hero-index .hi-row:nth-of-type(2){animation-delay:.94s}
+html.anim-ok .hero-index .hi-row:nth-of-type(3){animation-delay:1.02s}
+/* 页面切换：淡入+上移加深一档 */
+.view.active{animation:viewIn2 .55s cubic-bezier(.22,1,.36,1) both}
+@keyframes viewIn2{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+/* 滚动进入：位移/时长加深，stagger 延迟由 JS 按序写入（90ms×序） */
+.rv-pre{transform:translateY(24px);transition:opacity .85s ease,transform .85s cubic-bezier(.19,1,.22,1)}
+.rv-soft{opacity:.3;transform:translateY(20px);transition:opacity .85s ease,transform .85s cubic-bezier(.19,1,.22,1)}
+.rv-pre.in,.rv-soft.in{opacity:1;transform:translateY(0)}
+/* 详情图/概览图进入：图内轻微缩放回正（容器裁切，不溢出） */
+.d-img .frame{overflow:hidden}
+.d-img img,.overview .frame img{transition:transform 1s cubic-bezier(.19,1,.22,1)}
+.d-img.rv-soft:not(.in) img,.overview.rv-soft:not(.in) .frame img{transform:scale(1.06)}
+.d-img.rv-soft.in img,.overview.rv-soft.in .frame img{transform:scale(1)}
+@media (hover:hover) and (pointer:fine){
+.d-img .frame button:hover img{transform:scale(1.025)}
+/* 项目卡：图片缩放加深、箭头位移加大、标题下划线生长 */
+.work:hover .thumb img,.sel:hover .thumb img{transform:scale(1.06)}
+.work .thumb img,.sel .thumb img{transition:transform .8s cubic-bezier(.19,1,.22,1)}
+.work:hover .go{transform:translate(5px,-2px)}
+.sel:hover .vp{transform:translateX(6px)}
+.work h3,.sel h3{background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 100%;background-size:0% 2px;transition:background-size .45s cubic-bezier(.22,1,.36,1);padding-bottom:2px}
+.work:hover h3,.sel:hover h3{background-size:100% 2px}
+}
+/* 链接/按钮下划线动画：文字链下划线由左生长（保留原边框层级） */
+.tlink:not(.acc){background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 calc(100% - 2px);background-size:0% 2px;transition:background-size .4s cubic-bezier(.22,1,.36,1),color .25s ease,background-color .25s ease,border-color .25s ease,box-shadow .25s ease}
+.tlink:not(.acc):hover,.tlink:not(.acc):focus-visible{background-size:100% 2px}
+.hero-actions .tlink:not(.acc){background-position:0 100%}
+.nav nav a{position:relative}
+.nav nav a:not(.cta)::after{content:"";position:absolute;left:.75rem;right:.75rem;bottom:8px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.nav nav a:not(.cta):hover::after,.nav nav a:not(.cta):focus-visible::after{transform:scaleX(1)}
+.hi-row .hi-t{background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;transition:background-size .4s cubic-bezier(.22,1,.36,1),color .25s ease}
+.hi-row:hover .hi-t{background-size:100% 1px;text-decoration:none}
+.backlink .arr,.next-proj .np-t .arr{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.backlink:hover .arr{transform:translateX(-6px)}
+.next-proj:hover .np-t .arr{transform:translateX(10px)}
+.filters button{transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .15s ease}
+.filters button:active,.tlink:active,.copy-brief-btn:active{transform:scale(.98)}
+/* 灯箱打开：淡入+图轻缩放 */
+.lightbox:not([hidden]){animation:lbFade .3s ease both}
+.lightbox:not([hidden]) #lbImg{animation:lbZoom .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes lbFade{from{opacity:0}to{opacity:1}}
+@keyframes lbZoom{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+/* 移动端：位移减半、防卡防溢出 */
+@media (max-width:640px){
+.rv-pre{transform:translateY(14px)}
+.rv-soft{transform:translateY(12px)}
+.rv-pre.in,.rv-soft.in{transform:translateY(0)}
+.view.active{animation-duration:.45s}
+.d-img.rv-soft:not(.in) img,.overview.rv-soft:not(.in) .frame img{transform:scale(1.03)}
+}
+/* reduced-motion：本节全部关停，内容直显 */
+@media (prefers-reduced-motion: reduce){
+html.anim-ok .hero-title .l1,html.anim-ok .hero-title .l2,html.anim-ok .hero-index .hi-row,.view.active,.lightbox:not([hidden]),.lightbox:not([hidden]) #lbImg{animation:none!important}
+.rv-pre,.rv-soft{opacity:1!important;transform:none!important;transition:none!important}
+.d-img img,.overview .frame img,.work .thumb img,.sel .thumb img{transform:none!important;transition:none!important}
+.work h3,.sel h3,.tlink:not(.acc),.hi-row .hi-t{background-size:0% 2px;transition:none!important}
+.nav nav a:not(.cta)::after{transform:scaleX(0);transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -2522,7 +2600,7 @@ if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target);
 } catch(e) { io = null; }
 }
 function observeReveals(scope){
-var els = (scope || document).querySelectorAll(".rv, .big-head, .work, .sel");
+var els = (scope || document).querySelectorAll(".rv, .big-head, .work, .sel, .d-img"); /* ANIM-ENHANCE-20261216 详情图纳入滚动进入 */
 els.forEach(function(el, i){
 /* 当前视图内的图片主动解码：精选 / 关于 / 详情图不等懒加载时机，整页截图也不留空黑框 */
 el.querySelectorAll("img").forEach(function(im){
@@ -2533,7 +2611,7 @@ if (!io) { el.classList.add("in"); return; }
 /* 本身是链接或内含链接 / 按钮 / 表单 / 图片的元素用 rv-soft（永不 opacity 0，随时可点、图片不全隐成空黑框）；其余用 rv-pre 完整淡入 */
 var interactive = el.tagName === "A" || !!el.querySelector("a, button, input, select, textarea, img");
 el.classList.add(interactive ? "rv-soft" : "rv-pre");
-el.style.transitionDelay = Math.min(i % 4, 3) * 70 + "ms";
+el.style.transitionDelay = Math.min(i % 6, 5) * 90 + "ms"; /* ANIM-ENHANCE-20261216 stagger */
 var r = el.getBoundingClientRect();
 if (r.top < window.innerHeight * 1.05 && r.bottom > 0) {
 requestAnimationFrame(function(){ el.classList.add("in"); });
